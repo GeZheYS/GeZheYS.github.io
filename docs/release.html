@@ -1,0 +1,154 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>预览与发布 | 歌元式官方文档</title>
+  <meta name="description" content="区分本地构建和正式发布，核对博客及图床的上线内容。">
+  <link rel="canonical" href="https://gys.zone/docs/release.html">
+  <link rel="icon" href="/docs/book.svg">
+  <link rel="stylesheet" href="/css/handbook.css">
+  <script>
+    try {
+      const pref = JSON.parse(localStorage.getItem('theme'))
+      if (pref && pref.expiry > Date.now() && pref.value === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <script defer src="/js/handbook.js"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 0 1-10-11A9 9 0 1 0 20 14Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <a class="skip" href="#article">跳至正文</a>
+  <header class="top">
+    <a class="brand" href="/docs/"><img src="/docs/book.svg" alt="" width="31" height="31">歌元式官方文档</a>
+    <button class="find" aria-label="搜索文档"><svg><use href="#search"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+    <div class="tools">
+      <a class="guide" href="/docs/intro.html">文档指南</a>
+      <a href="/">返回博客 <svg><use href="#external"/></svg></a>
+      <button class="mode" aria-label="切换深浅模式" role="switch" aria-checked="false"><svg><use href="#sun"/></svg></button>
+      <a class="github" href="https://github.com/GeZheYS" target="_blank" rel="noopener" aria-label="歌元式的 GitHub"><img src="/brand/github.svg" alt="" width="21" height="21"></a>
+    </div>
+  </header>
+  <div class="mobile">
+    <button aria-expanded="false" aria-controls="chapters"><svg><use href="#menu"/></svg>菜单</button>
+    <button aria-expanded="false" aria-controls="outline">本页目录<svg><use href="#arrow"/></svg></button>
+  </div>
+  <div class="shade" hidden></div>
+  <div class="frame">
+    <nav id="chapters" aria-label="文档章节">
+      
+        <details open>
+          <summary>快速上手<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/intro.html" >歌元式简介</a>
+          
+            <a href="/docs/start.html" >安装与预览</a>
+          
+            <a href="/docs/reading.html" >阅读与快捷键</a>
+          
+        </details>
+      
+        <details open>
+          <summary>页面配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/writing.html" >文章与 Front-matter</a>
+          
+            <a href="/docs/taxonomy.html" >标签与分类</a>
+          
+            <a href="/docs/error.html" >404 页面</a>
+          
+        </details>
+      
+        <details open>
+          <summary>全局配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/" >基础配置</a>
+          
+            <a href="/docs/extra.html" >额外配置</a>
+          
+            <a href="/docs/home.html" >首页配置</a>
+          
+        </details>
+      
+        <details open>
+          <summary>进阶配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/links.html" >友情链接</a>
+          
+            <a href="/docs/pages.html" >留言板与关于</a>
+          
+            <a href="/docs/pictures.html" >个人图床</a>
+          
+            <a href="/docs/release.html" aria-current="page">预览与发布</a>
+          
+        </details>
+      
+        <details open>
+          <summary>帮助<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/faq.html" >常见问题</a>
+          
+        </details>
+      
+      <a class="back" href="/">返回歌元式博客 <svg><use href="#external"/></svg></a>
+    </nav>
+    <main id="article">
+      <div class="crumb">进阶配置 <svg><use href="#arrow"/></svg> <span>预览与发布</span></div>
+      <h1>预览与发布</h1>
+      <article><p>日常改文、换封面和调整样式，都可以先在本机完成。确认要发布后，再进行最后一步。</p>
+<h2 id="生成静态站点"><a href="#生成静态站点" class="headerlink" title="生成静态站点"></a>生成静态站点</h2><p>在 <code>blog_gys</code> 目录运行构建命令，Hexo 会把结果写入 <code>public/</code>。直接修改生成文件会在下次构建时丢失。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm run build</span><br><span class="line">npm run preview</span><br></pre></td></tr></table></figure>
+<p>若静态预览服务已启动，只需重新执行第一行并刷新网页。修改主题配置后仍看到旧页面时，可以执行 <code>npm run build -- --force</code> 强制重新生成。</p>
+<h2 id="上线前检查"><a href="#上线前检查" class="headerlink" title="上线前检查"></a>上线前检查</h2><ul>
+<li>先在 <a href="/archives/">归档</a> 确认文章日期，打开文章检查目录、版权信息和前后篇链接。</li>
+<li>从首页进入精选随笔和分类入口，检查导航菜单和页脚的文档入口。</li>
+<li>缩小到手机宽度，检查标题、代码和表格，再切换一次深色模式。</li>
+<li>用新标签页检查图床原始网址。本机预览能读取部分本地图片，公开地址需要另行核实。</li>
+<li>在博客搜索新文章标题，在文档中搜索本次修改的配置项。</li>
+</ul>
+<h2 id="正式发布"><a href="#正式发布" class="headerlink" title="正式发布"></a>正式发布</h2><p>正式博客由发布仓库的 <code>main</code> 分支触发 Vercel 构建。先确认远端最新提交与本地发布记录一致，保存可以回退的版本，再同步生成后的静态站点。博客源文件和图床文件分别维护。</p>
+<blockquote>
+<p><strong>发布前核对分支</strong><br>本工程的 <code>npm run deploy</code> 使用 Git 部署插件，可能强制覆盖远端分支。使用前确认 SSH 授权可用、目标仓库和分支正确，且远端没有尚未同步的更新。</p>
+</blockquote>
+<p>部署完成后打开 <a href="https://gys.zone/">gys.zone</a> 复查首页和新文章。若页面与预览不符，先核对部署对应的提交，再检查缓存及图床。</p>
+</article>
+      <footer>
+        <div class="stamp">歌元式 · gys.zone <time datetime="2026-12-22">最后更新于 2026-12-22</time></div>
+        <nav aria-label="相邻章节">
+          <a href="/docs/pictures.html"><small>上一页</small>个人图床</a>
+          <a class="next" href="/docs/faq.html"><small>下一页</small>常见问题</a>
+        </nav>
+      </footer>
+    </main>
+    <nav id="outline" aria-label="本页目录">
+      <strong>本页目录</strong>
+      
+        <a href="#生成静态站点" class="level-2">生成静态站点</a>
+      
+        <a href="#上线前检查" class="level-2">上线前检查</a>
+      
+        <a href="#正式发布" class="level-2">正式发布</a>
+      
+      <a href="#article" class="to-top">返回顶部 ↑</a>
+    </nav>
+  </div>
+  <dialog aria-label="搜索歌元式文档">
+    <form method="dialog">
+      <svg><use href="#search"/></svg>
+      <input type="search" autocomplete="off" aria-label="输入关键词" placeholder="搜索文档、配置项或命令" autofocus>
+      <button>关闭</button>
+    </form>
+    <div class="results" aria-live="polite"></div>
+    <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 关闭</div>
+  </dialog>
+</body>
+</html>

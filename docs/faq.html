@@ -1,0 +1,153 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>常见问题 | 歌元式官方文档</title>
+  <meta name="description" content="排查配置、图片、文章链接、搜索和文档目录问题。">
+  <link rel="canonical" href="https://gys.zone/docs/faq.html">
+  <link rel="icon" href="/docs/book.svg">
+  <link rel="stylesheet" href="/css/handbook.css">
+  <script>
+    try {
+      const pref = JSON.parse(localStorage.getItem('theme'))
+      if (pref && pref.expiry > Date.now() && pref.value === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <script defer src="/js/handbook.js"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 0 1-10-11A9 9 0 1 0 20 14Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <a class="skip" href="#article">跳至正文</a>
+  <header class="top">
+    <a class="brand" href="/docs/"><img src="/docs/book.svg" alt="" width="31" height="31">歌元式官方文档</a>
+    <button class="find" aria-label="搜索文档"><svg><use href="#search"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+    <div class="tools">
+      <a class="guide" href="/docs/intro.html">文档指南</a>
+      <a href="/">返回博客 <svg><use href="#external"/></svg></a>
+      <button class="mode" aria-label="切换深浅模式" role="switch" aria-checked="false"><svg><use href="#sun"/></svg></button>
+      <a class="github" href="https://github.com/GeZheYS" target="_blank" rel="noopener" aria-label="歌元式的 GitHub"><img src="/brand/github.svg" alt="" width="21" height="21"></a>
+    </div>
+  </header>
+  <div class="mobile">
+    <button aria-expanded="false" aria-controls="chapters"><svg><use href="#menu"/></svg>菜单</button>
+    <button aria-expanded="false" aria-controls="outline">本页目录<svg><use href="#arrow"/></svg></button>
+  </div>
+  <div class="shade" hidden></div>
+  <div class="frame">
+    <nav id="chapters" aria-label="文档章节">
+      
+        <details open>
+          <summary>快速上手<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/intro.html" >歌元式简介</a>
+          
+            <a href="/docs/start.html" >安装与预览</a>
+          
+            <a href="/docs/reading.html" >阅读与快捷键</a>
+          
+        </details>
+      
+        <details open>
+          <summary>页面配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/writing.html" >文章与 Front-matter</a>
+          
+            <a href="/docs/taxonomy.html" >标签与分类</a>
+          
+            <a href="/docs/error.html" >404 页面</a>
+          
+        </details>
+      
+        <details open>
+          <summary>全局配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/" >基础配置</a>
+          
+            <a href="/docs/extra.html" >额外配置</a>
+          
+            <a href="/docs/home.html" >首页配置</a>
+          
+        </details>
+      
+        <details open>
+          <summary>进阶配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/links.html" >友情链接</a>
+          
+            <a href="/docs/pages.html" >留言板与关于</a>
+          
+            <a href="/docs/pictures.html" >个人图床</a>
+          
+            <a href="/docs/release.html" >预览与发布</a>
+          
+        </details>
+      
+        <details open>
+          <summary>帮助<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/faq.html" aria-current="page">常见问题</a>
+          
+        </details>
+      
+      <a class="back" href="/">返回歌元式博客 <svg><use href="#external"/></svg></a>
+    </nav>
+    <main id="article">
+      <div class="crumb">帮助 <svg><use href="#arrow"/></svg> <span>常见问题</span></div>
+      <h1>常见问题</h1>
+      <article><p>遇到显示问题，先确认正在查看本机预览还是已发布的网站，再按现象检查对应的文件。</p>
+<h2 id="修改配置后没有变化"><a href="#修改配置后没有变化" class="headerlink" title="修改配置后没有变化"></a>修改配置后没有变化</h2><p>检查文件名。<code>_config.yml</code> 管理站点，<code>_config.anzhiyu.yml</code> 管理主题。检查缩进是否使用空格，同一个层级是否出现两个相同的键。静态预览请运行以下命令再刷新。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm run build -- --force</span><br></pre></td></tr></table></figure>
+<p>若使用 <code>npm run server</code>，修改配置后重新启动服务。</p>
+<h2 id="本机有图，线上没有"><a href="#本机有图，线上没有" class="headerlink" title="本机有图，线上没有"></a>本机有图，线上没有</h2><p>本机预览会使用同级图床目录中的部分图片。复制文章里 <code>cover</code> 的完整网址，在新标签页打开。若加载失败，先检查 <a href="/docs/pictures.html">图床</a> 是否已发布，再逐项核对文件名、大小写和扩展名。</p>
+<h2 id="搜不到新文章"><a href="#搜不到新文章" class="headerlink" title="搜不到新文章"></a>搜不到新文章</h2><p>先确认文章已经从 <code>source/_drafts/</code> 移入 <code>source/_posts/</code>，发布日期已到，并检查 <code>hidden: true</code> 等隐藏设置。构建完成后刷新博客再搜索。手册顶部的搜索框只查询文档，搜索文章要回到 <a href="/">博客</a>。</p>
+<h2 id="文章的旧链接失效"><a href="#文章的旧链接失效" class="headerlink" title="文章的旧链接失效"></a>文章的旧链接失效</h2><p>对照 <a href="/archives/">归档</a> 中的新地址，检查文件名和 <code>date</code> 是否改动。只修改显示标题时，保留原文件名和日期，调整 <code>title</code> 即可。</p>
+<h2 id="文档目录缺少章节"><a href="#文档目录缺少章节" class="headerlink" title="文档目录缺少章节"></a>文档目录缺少章节</h2><p>左侧章节来自 <code>scripts/handbook.js</code> 的 <code>groups</code>，右侧目录读取正文里的二、三级标题。确保 <code>##</code> 或 <code>###</code> 后有空格，且标题没有落进未闭合的代码块。重新构建后再检查目录和搜索结果。</p>
+<h2 id="个人简介颜色没有变化"><a href="#个人简介颜色没有变化" class="headerlink" title="个人简介颜色没有变化"></a>个人简介颜色没有变化</h2><p>先切换到浅色模式，将鼠标悬停在个人信息卡片上。金色只应用于简介中的 <code>&lt;b&gt;</code> 和 <code>&lt;strong&gt;</code> 文字。修改方法见 <a href="/docs/#个人信息卡片">个人信息卡片</a>。</p>
+</article>
+      <footer>
+        <div class="stamp">歌元式 · gys.zone <time datetime="2026-12-22">最后更新于 2026-12-22</time></div>
+        <nav aria-label="相邻章节">
+          <a href="/docs/release.html"><small>上一页</small>预览与发布</a>
+          
+        </nav>
+      </footer>
+    </main>
+    <nav id="outline" aria-label="本页目录">
+      <strong>本页目录</strong>
+      
+        <a href="#修改配置后没有变化" class="level-2">修改配置后没有变化</a>
+      
+        <a href="#本机有图，线上没有" class="level-2">本机有图，线上没有</a>
+      
+        <a href="#搜不到新文章" class="level-2">搜不到新文章</a>
+      
+        <a href="#文章的旧链接失效" class="level-2">文章的旧链接失效</a>
+      
+        <a href="#文档目录缺少章节" class="level-2">文档目录缺少章节</a>
+      
+        <a href="#个人简介颜色没有变化" class="level-2">个人简介颜色没有变化</a>
+      
+      <a href="#article" class="to-top">返回顶部 ↑</a>
+    </nav>
+  </div>
+  <dialog aria-label="搜索歌元式文档">
+    <form method="dialog">
+      <svg><use href="#search"/></svg>
+      <input type="search" autocomplete="off" aria-label="输入关键词" placeholder="搜索文档、配置项或命令" autofocus>
+      <button>关闭</button>
+    </form>
+    <div class="results" aria-live="polite"></div>
+    <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 关闭</div>
+  </dialog>
+</body>
+</html>

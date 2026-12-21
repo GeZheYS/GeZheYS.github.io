@@ -1,0 +1,143 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>404 页面 | 歌元式官方文档</title>
+  <meta name="description" content="修改未找到页面的背景，排查博客地址失效问题。">
+  <link rel="canonical" href="https://gys.zone/docs/error.html">
+  <link rel="icon" href="/docs/book.svg">
+  <link rel="stylesheet" href="/css/handbook.css">
+  <script>
+    try {
+      const pref = JSON.parse(localStorage.getItem('theme'))
+      if (pref && pref.expiry > Date.now() && pref.value === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <script defer src="/js/handbook.js"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 0 1-10-11A9 9 0 1 0 20 14Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <a class="skip" href="#article">跳至正文</a>
+  <header class="top">
+    <a class="brand" href="/docs/"><img src="/docs/book.svg" alt="" width="31" height="31">歌元式官方文档</a>
+    <button class="find" aria-label="搜索文档"><svg><use href="#search"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+    <div class="tools">
+      <a class="guide" href="/docs/intro.html">文档指南</a>
+      <a href="/">返回博客 <svg><use href="#external"/></svg></a>
+      <button class="mode" aria-label="切换深浅模式" role="switch" aria-checked="false"><svg><use href="#sun"/></svg></button>
+      <a class="github" href="https://github.com/GeZheYS" target="_blank" rel="noopener" aria-label="歌元式的 GitHub"><img src="/brand/github.svg" alt="" width="21" height="21"></a>
+    </div>
+  </header>
+  <div class="mobile">
+    <button aria-expanded="false" aria-controls="chapters"><svg><use href="#menu"/></svg>菜单</button>
+    <button aria-expanded="false" aria-controls="outline">本页目录<svg><use href="#arrow"/></svg></button>
+  </div>
+  <div class="shade" hidden></div>
+  <div class="frame">
+    <nav id="chapters" aria-label="文档章节">
+      
+        <details open>
+          <summary>快速上手<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/intro.html" >歌元式简介</a>
+          
+            <a href="/docs/start.html" >安装与预览</a>
+          
+            <a href="/docs/reading.html" >阅读与快捷键</a>
+          
+        </details>
+      
+        <details open>
+          <summary>页面配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/writing.html" >文章与 Front-matter</a>
+          
+            <a href="/docs/taxonomy.html" >标签与分类</a>
+          
+            <a href="/docs/error.html" aria-current="page">404 页面</a>
+          
+        </details>
+      
+        <details open>
+          <summary>全局配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/" >基础配置</a>
+          
+            <a href="/docs/extra.html" >额外配置</a>
+          
+            <a href="/docs/home.html" >首页配置</a>
+          
+        </details>
+      
+        <details open>
+          <summary>进阶配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/links.html" >友情链接</a>
+          
+            <a href="/docs/pages.html" >留言板与关于</a>
+          
+            <a href="/docs/pictures.html" >个人图床</a>
+          
+            <a href="/docs/release.html" >预览与发布</a>
+          
+        </details>
+      
+        <details open>
+          <summary>帮助<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/faq.html" >常见问题</a>
+          
+        </details>
+      
+      <a class="back" href="/">返回歌元式博客 <svg><use href="#external"/></svg></a>
+    </nav>
+    <main id="article">
+      <div class="crumb">页面配置 <svg><use href="#arrow"/></svg> <span>404 页面</span></div>
+      <h1>404 页面</h1>
+      <article><p>文章改名或移动后，读者可能从收藏夹打开旧地址。本站用 <a href="/404.html">404 页面</a> 帮助读者重新找到内容。</p>
+<h2 id="更换背景"><a href="#更换背景" class="headerlink" title="更换背景"></a>更换背景</h2><p>在主题配置里找到 <code>error_404</code>。选择一张中心区域简洁的图片，避免文字被背景遮住。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">error_404:</span></span><br><span class="line">  <span class="attr">background:</span> <span class="string">https://picbed.gys.zone/img/p95.webp</span></span><br></pre></td></tr></table></figure>
+<h2 id="检查页面"><a href="#检查页面" class="headerlink" title="检查页面"></a>检查页面</h2><p>运行 <code>npm run build</code> 后直接打开 <code>/404.html</code>，在电脑和手机宽度下检查背景及返回入口。静态预览服务遇到不存在的路径时可能只返回普通错误文字，线上还要单独检查托管平台的错误页处理。</p>
+<h2 id="排查失效地址"><a href="#排查失效地址" class="headerlink" title="排查失效地址"></a>排查失效地址</h2><p>从 <a href="/archives/">文章归档</a> 找到新地址，对比年份、月份、日期和文章文件名。若只是导航写错，修改对应的 <code>menu</code>、<code>link</code> 或 <code>path</code> 字段即可。若旧文章已迁移，保留原路径或在托管平台设置跳转。</p>
+</article>
+      <footer>
+        <div class="stamp">歌元式 · gys.zone <time datetime="2026-12-22">最后更新于 2026-12-22</time></div>
+        <nav aria-label="相邻章节">
+          <a href="/docs/taxonomy.html"><small>上一页</small>标签与分类</a>
+          <a class="next" href="/docs/"><small>下一页</small>基础配置</a>
+        </nav>
+      </footer>
+    </main>
+    <nav id="outline" aria-label="本页目录">
+      <strong>本页目录</strong>
+      
+        <a href="#更换背景" class="level-2">更换背景</a>
+      
+        <a href="#检查页面" class="level-2">检查页面</a>
+      
+        <a href="#排查失效地址" class="level-2">排查失效地址</a>
+      
+      <a href="#article" class="to-top">返回顶部 ↑</a>
+    </nav>
+  </div>
+  <dialog aria-label="搜索歌元式文档">
+    <form method="dialog">
+      <svg><use href="#search"/></svg>
+      <input type="search" autocomplete="off" aria-label="输入关键词" placeholder="搜索文档、配置项或命令" autofocus>
+      <button>关闭</button>
+    </form>
+    <div class="results" aria-live="polite"></div>
+    <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 关闭</div>
+  </dialog>
+</body>
+</html>
