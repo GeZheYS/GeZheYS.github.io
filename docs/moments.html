@@ -1,0 +1,149 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>即刻短文 | 歌元式官方文档</title>
+  <meta name="description" content="在本地写短文、添加配图、保存草稿并更新首页轮播。">
+  <link rel="canonical" href="https://gys.zone/docs/moments.html">
+  <link rel="icon" href="/img/iconfont.png">
+  <link rel="stylesheet" href="/css/handbook.css">
+  <script>
+    try {
+      const pref = JSON.parse(localStorage.getItem('theme'))
+      if (pref && pref.expiry > Date.now() && pref.value === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <script defer src="/js/handbook.js"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 0 1-10-11A9 9 0 1 0 20 14Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <a class="skip" href="#article">跳至正文</a>
+  <header class="top">
+    <a class="brand" href="/docs/"><img src="/docs/book.svg" alt="" width="31" height="31">歌元式官方文档</a>
+    <button class="find" aria-label="搜索文档"><svg><use href="#search"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+    <div class="tools">
+      <a class="guide" href="/docs/intro.html">文档指南</a>
+      <a href="/">返回博客 <svg><use href="#external"/></svg></a>
+      <button class="mode" aria-label="切换深浅模式" role="switch" aria-checked="false"><svg><use href="#sun"/></svg></button>
+      <a class="github" href="https://github.com/GeZheYS" target="_blank" rel="noopener" aria-label="歌元式的 GitHub"><img src="/brand/github.svg" alt="" width="21" height="21"></a>
+    </div>
+  </header>
+  <div class="mobile">
+    <button aria-expanded="false" aria-controls="chapters"><svg><use href="#menu"/></svg>菜单</button>
+    <button aria-expanded="false" aria-controls="outline">本页目录<svg><use href="#arrow"/></svg></button>
+  </div>
+  <div class="shade" hidden></div>
+  <div class="frame">
+    <nav id="chapters" aria-label="文档章节">
+      
+        <details open>
+          <summary>快速上手<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/intro.html" >歌元式简介</a>
+          
+            <a href="/docs/start.html" >安装与预览</a>
+          
+            <a href="/docs/reading.html" >阅读与快捷键</a>
+          
+        </details>
+      
+        <details open>
+          <summary>页面配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/writing.html" >文章与 Front-matter</a>
+          
+            <a href="/docs/moments.html" aria-current="page">即刻短文</a>
+          
+            <a href="/docs/taxonomy.html" >标签与分类</a>
+          
+            <a href="/docs/error.html" >404 页面</a>
+          
+        </details>
+      
+        <details open>
+          <summary>全局配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/" >基础配置</a>
+          
+            <a href="/docs/extra.html" >额外配置</a>
+          
+            <a href="/docs/home.html" >首页配置</a>
+          
+        </details>
+      
+        <details open>
+          <summary>进阶配置<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/links.html" >友情链接</a>
+          
+            <a href="/docs/pages.html" >留言板与关于</a>
+          
+            <a href="/docs/pictures.html" >个人图床</a>
+          
+            <a href="/docs/release.html" >预览与发布</a>
+          
+        </details>
+      
+        <details open>
+          <summary>帮助<svg><use href="#arrow"/></svg></summary>
+          
+            <a href="/docs/faq.html" >常见问题</a>
+          
+        </details>
+      
+      <a class="back" href="/">返回歌元式博客 <svg><use href="#external"/></svg></a>
+    </nav>
+    <main id="article">
+      <div class="crumb">页面配置 <svg><use href="#arrow"/></svg> <span>即刻短文</span></div>
+      <h1>即刻短文</h1>
+      <article><p>从博客的「空间 → 即刻」进入<a href="/essay/">即刻短文</a>。首页轮播最近 10 条公开短文，鼠标悬停或键盘聚焦时暂停。开启系统的减少动态效果后，可以手动切换。</p>
+<h2 id="新增一条短文"><a href="#新增一条短文" class="headerlink" title="新增一条短文"></a>新增一条短文</h2><p>在 <code>blog_gys</code> 目录打开终端，运行下面的命令会把一条短文追加到本地的 <code>source/_data/moments.yml</code>，自动填写北京时间和分享编号。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm run moment <span class="literal">--</span> <span class="string">&quot;今天的晚霞。&quot;</span> <span class="literal">--image</span> <span class="string">&quot;https://picbed.gys.zone/img/p76.webp&quot;</span></span><br></pre></td></tr></table></figure>
+<p>只写文字时省略 <code>--image</code>，多张配图就重复使用它。还可以通过 <code>--link</code> 添加网址、<code>--address</code> 标记地点。加上 <code>--draft</code> 保存为草稿，草稿不会显示在首页或即刻页。</p>
+<h2 id="编辑、发布和撤回"><a href="#编辑、发布和撤回" class="headerlink" title="编辑、发布和撤回"></a>编辑、发布和撤回</h2><p>可以直接在数据文件中修改或添加条目。日期使用引号包裹，按北京时间填写。每条短文的 <code>id</code> 使用不重复的小写英文字母、数字和短横线。已发布的编号不要改动，以免原分享链接失效。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="attr">id:</span> <span class="string">evening-sky</span></span><br><span class="line">  <span class="attr">date:</span> <span class="string">&#x27;2026-12-23 18:00&#x27;</span></span><br><span class="line">  <span class="attr">content:</span> <span class="string">今天的晚霞。</span></span><br><span class="line">  <span class="attr">images:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">https://picbed.gys.zone/img/p76.webp</span></span><br><span class="line">  <span class="attr">alt:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">夕阳下的山坡</span></span><br><span class="line">  <span class="attr">link:</span> <span class="string">/about/</span></span><br><span class="line">  <span class="attr">label:</span> <span class="string">关于本站</span></span><br><span class="line">  <span class="attr">draft:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<p>图片最多 9 张，<code>alt</code> 按相同顺序填写图片说明。可以通过 <code>from</code> 标明来源，或在 <code>video</code> 中填入自己有权发布的视频文件地址。短文按时间倒序展示，日期仅用于排序和显示。</p>
+<p>删除 <code>draft: true</code> 后运行 <code>npm run build -- --force</code>，按<a href="/docs/release.html">预览与发布</a>中的步骤验证并上线。要撤回已发布的短文，恢复 <code>draft: true</code>，再重新构建并发布。</p>
+<h2 id="分享与回复"><a href="#分享与回复" class="headerlink" title="分享与回复"></a>分享与回复</h2><p>用卡片底部的链接图标复制该条短文的网址。点击气泡图标可以引用短文，写好留言后点击「打开邮箱」，在本机邮件应用中确认发送。邮件只发给站长，页面不会公开留言。</p>
+</article>
+      <footer>
+        <div class="stamp">歌元式 · gys.zone <a href="/update/">更新日志</a> <time datetime="2026-12-23">最后更新于 2026-12-23</time></div>
+        <nav aria-label="相邻章节">
+          <a href="/docs/writing.html"><small>上一页</small>文章与 Front-matter</a>
+          <a class="next" href="/docs/taxonomy.html"><small>下一页</small>标签与分类</a>
+        </nav>
+      </footer>
+    </main>
+    <nav id="outline" aria-label="本页目录">
+      <strong>本页目录</strong>
+      
+        <a href="#新增一条短文" class="level-2">新增一条短文</a>
+      
+        <a href="#编辑、发布和撤回" class="level-2">编辑、发布和撤回</a>
+      
+        <a href="#分享与回复" class="level-2">分享与回复</a>
+      
+      <a href="#article" class="to-top">返回顶部 ↑</a>
+    </nav>
+  </div>
+  <dialog aria-label="搜索歌元式文档">
+    <form method="dialog">
+      <svg><use href="#search"/></svg>
+      <input type="search" autocomplete="off" aria-label="输入关键词" placeholder="搜索文档、配置项或命令" autofocus>
+      <button>关闭</button>
+    </form>
+    <div class="results" aria-live="polite"></div>
+    <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 关闭</div>
+  </dialog>
+</body>
+</html>
