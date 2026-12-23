@@ -39,3 +39,12 @@ function refreshBlogControls() {
 window.addEventListener('load', refreshBlogControls)
 window.addEventListener('resize', refreshBlogControls)
 document.addEventListener('pjax:complete', refreshBlogControls)
+
+// PJAX scrolls to the absolute offset, ignoring the sticky navigation bar.
+document.addEventListener('pjax:complete', () => {
+  if (!document.getElementById('gys-updates')) return
+  requestAnimationFrame(() => {
+    const entry = document.getElementById(location.hash.slice(1))
+    if (entry?.matches('.gys-release')) entry.scrollIntoView({ behavior: 'instant' })
+  })
+})

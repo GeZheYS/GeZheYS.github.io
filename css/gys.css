@@ -299,7 +299,7 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 #gys-about h2 { font-size: 23px; }
 #gys-about p { margin: 14px 0 0; }
 #gys-about .gys-intro p { margin-top: 5px; color: var(--anzhiyu-secondtext); }
-#gys-about .gys-story a, #gys-about .gys-history a {
+#gys-about .gys-story a, #gys-about .gys-history nav a {
   color: var(--anzhiyu-lighttext);
   font-weight: 600;
 }
@@ -329,7 +329,9 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 #gys-about .gys-stats a.gys-shuffle:hover { background: white; color: #3655d9; text-decoration: none; }
 .gys-history p { display: flex; gap: 18px; font-size: 15px; }
 .gys-history time { color: var(--anzhiyu-secondtext); font-variant-numeric: tabular-nums; flex: none; }
-.gys-history a { display: inline-block; margin-top: 18px; font-size: 14px; }
+.gys-history nav { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; }
+.gys-history p a { color: inherit; }
+.gys-history p a:hover { color: var(--anzhiyu-lighttext); }
 .gys-contact p { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
 #gys-about i { margin-right: 6px; }
 #gys-about .gys-follow {
@@ -356,6 +358,156 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
   .gys-profile span:nth-child(2) { grid-row: 2; }
   .gys-history p { flex-direction: column; gap: 0; }
   .gys-history time { font-size: 13px; }
+}
+/* Site update timeline */
+#gys-updates {
+  color: var(--anzhiyu-fontcolor);
+  width: min(100%, 1200px);
+  margin: 0 auto 32px;
+  line-height: 1.75;
+}
+#gys-updates :is(h1,h2,h3,p,ul) { margin: 0; color: inherit; }
+.gys-update-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(220px, 23vw, 300px);
+  padding: 32px;
+  border-radius: 14px;
+  background: #233049;
+  color: white;
+}
+.gys-update-cover img, .gys-update-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.gys-update-cover::after { background: linear-gradient(95deg,rgba(9,18,39,.82),transparent 85%); }
+.gys-update-cover span { font-size: 14px; }
+#gys-updates h1 { font-size: 36px; line-height: 1.4; }
+#gys-updates .gys-update-cover p { margin-top: auto; font-size: 15px; }
+.gys-timeline {
+  margin: 24px 0 0 17px;
+  border-left: 2px solid var(--anzhiyu-theme-op);
+  padding-left: 24px;
+}
+.gys-release {
+  position: relative;
+  padding: 22px 25px;
+  margin-bottom: 26px;
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border);
+  border-radius: 12px;
+  box-shadow: var(--anzhiyu-shadow-border);
+  scroll-margin-top: 88px;
+}
+.gys-release:target { border-color: var(--anzhiyu-theme); }
+.gys-release::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  left: -34px;
+  top: 30px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--anzhiyu-theme);
+  background: var(--anzhiyu-card-bg);
+  border-radius: 50%;
+}
+.gys-release:first-child::before, .gys-release:target::before { background: var(--anzhiyu-theme); }
+.gys-release > header { padding-bottom: 12px; border-bottom: var(--style-border); }
+#gys-updates h2 { font-size: 20px; line-height: 1.5; }
+.gys-release h2 a { color: inherit; }
+.gys-release h2 a:hover { color: var(--anzhiyu-lighttext); }
+.gys-release small {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 10px;
+  border-radius: 5px;
+  background: var(--anzhiyu-theme);
+  color: var(--anzhiyu-white);
+  font-size: 12px;
+  padding: 2px 7px;
+}
+.gys-release time { display: block; margin-top: 6px; color: var(--anzhiyu-secondtext); font-size: 14px; }
+.gys-release i { margin-right: 8px; }
+#gys-updates h3 { margin-top: 15px; font-size: 16px; }
+.gys-release h3 i, .gys-release li::marker { color: var(--anzhiyu-lighttext); }
+#gys-updates ul { padding-left: 22px; list-style: disc; font-size: 15px; }
+.gys-release li { margin: 5px 0; padding-left: 3px; }
+@media (max-width: 768px) {
+  #gys-updates { padding: 0 12px; }
+  .gys-update-cover { padding: 22px 18px; }
+  .gys-update-cover::after { background: linear-gradient(110deg,rgba(9,18,39,.8),rgba(9,18,39,.35)); }
+  #gys-updates h1 { font-size: 30px; }
+  .gys-timeline { margin: 18px 0 0 6px; padding-left: 14px; }
+  .gys-release { padding: 17px 15px; margin-bottom: 18px; }
+  .gys-release::before { width: 12px; height: 12px; left: -22px; top: 25px; }
+  #gys-updates h2 { font-size: 18px; }
+}
+/* Desktop context menu */
+#rightMenu.gys-menu {
+  width: 158px;
+  max-height: calc(100vh - 12px);
+  overflow-y: auto;
+  padding: 8px;
+  color: #333;
+  font-size: 14px;
+  background: rgba(255,255,255,.95);
+  border: 1px solid #e3e8f7;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06);
+  transition: none;
+}
+#rightMenu.gys-menu:not([hidden]) { display: block; }
+#rightMenu.gys-menu [hidden] { display: none !important; }
+[data-theme="dark"] #rightMenu.gys-menu {
+  color: #f1f2f3;
+  background: rgba(30,30,34,.96);
+  border-color: rgba(255,255,255,.14);
+}
+@supports (backdrop-filter: blur(20px)) {
+  #rightMenu.gys-menu { background: rgba(255,255,255,.6); backdrop-filter: saturate(1.8) blur(20px); }
+  [data-theme="dark"] #rightMenu.gys-menu { background: rgba(26,26,30,.75); }
+}
+#rightMenu.gys-menu [role="group"] { display: flex; gap: 4px; }
+#rightMenu.gys-menu [role="group"] + [role="group"] {
+  flex-direction: column;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 2px dashed var(--anzhiyu-theme-op);
+}
+#rightMenu.gys-menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  font: inherit;
+  line-height: 19px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .12s, color .12s;
+}
+#rightMenu.gys-menu .gys-menu-tools button {
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+#rightMenu.gys-menu i { width: 16px; text-align: center; font-size: 15px; }
+#rightMenu.gys-menu [role="menuitem"]:is(:hover,:focus-visible) {
+  color: #fff;
+  background: var(--anzhiyu-theme);
 }
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
