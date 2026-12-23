@@ -9,9 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
     bodyStyle.overflow = "hidden";
     anzhiyu.animateIn($searchMask, "to_show 0.5s");
     anzhiyu.animateIn(document.querySelector("#local-search .search-dialog"), "titleScale 0.5s");
-    setTimeout(() => {
-      document.querySelector("#local-search-input input").focus();
-    }, 100);
+    document.querySelector("#local-search .search-wrap").style.display = "block";
+    document.querySelector("#local-search-input input").focus();
     if (!loadFlag) {
       search();
       loadFlag = true;
