@@ -1,4 +1,4 @@
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   let loadFlag = false;
   let dataObj = [];
   const $searchMask = document.getElementById("search-mask");
