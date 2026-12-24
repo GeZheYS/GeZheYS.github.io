@@ -106,7 +106,7 @@
     <main id="article">
       <div class="crumb">页面配置 <svg><use href="#arrow"/></svg> <span>即刻短文</span></div>
       <h1>即刻短文</h1>
-      <article><p>从博客的「空间 → 即刻」进入<a href="/essay/">即刻短文</a>。首页轮播最近 10 条公开短文，鼠标悬停或键盘聚焦时暂停。开启系统的减少动态效果后，可以手动切换。</p>
+      <article><p>从博客的「空间 → 即刻」进入<a href="/essay/">即刻短文</a>。首页轮播最近 10 条公开短文，鼠标悬停或键盘聚焦时暂停。开启系统的减少动态效果后，轮播会停止自动播放。点击左侧「即刻」切换下一条，点击右侧箭头浏览全部短文。</p>
 <h2 id="新增一条短文"><a href="#新增一条短文" class="headerlink" title="新增一条短文"></a>新增一条短文</h2><p>在 <code>blog_gys</code> 目录打开终端，运行下面的命令会把一条短文追加到本地的 <code>source/_data/moments.yml</code>，自动填写北京时间和分享编号。</p>
 <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm run moment <span class="literal">--</span> <span class="string">&quot;今天的晚霞。&quot;</span> <span class="literal">--image</span> <span class="string">&quot;https://picbed.gys.zone/img/p76.webp&quot;</span></span><br></pre></td></tr></table></figure>
 <p>只写文字时省略 <code>--image</code>，多张配图就重复使用它。还可以通过 <code>--link</code> 添加网址、<code>--address</code> 标记地点。加上 <code>--draft</code> 保存为草稿，草稿不会显示在首页或即刻页。</p>
@@ -117,7 +117,7 @@
 <h2 id="分享与回复"><a href="#分享与回复" class="headerlink" title="分享与回复"></a>分享与回复</h2><p>用卡片底部的链接图标复制该条短文的网址。点击气泡图标可引用对应短文，写好内容后点击「发表评论」。评论区对所有读者开放，无需登录。私密内容请通过「私信站长」发送邮件。</p>
 </article>
       <footer>
-        <div class="stamp">歌元式 · gys.zone <a href="/update/">更新日志</a> <time datetime="2026-12-23">最后更新于 2026-12-23</time></div>
+        <div class="stamp">歌元式 · gys.zone <a href="/update/">更新日志</a> <time datetime="2026-12-24">最后更新于 2026-12-24</time></div>
         <nav aria-label="相邻章节">
           <a href="/docs/writing.html"><small>上一页</small>文章与 Front-matter</a>
           <a class="next" href="/docs/taxonomy.html"><small>下一页</small>标签与分类</a>
