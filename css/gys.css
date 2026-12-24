@@ -466,7 +466,7 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 #gys-essay [hidden], .gys-note [hidden] { display: none !important; }
 #gys-essay :is(h1,h2,p) { color: inherit; margin: 0; }
 #gys-essay h1 { font-size: 36px; line-height: 1.45; }
-.moment-caption, .moment-actions, .moment-quote {
+.moment-caption, .guest-toolbar, .guest-quote, .guest-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -492,7 +492,7 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 }
 .moment-grid.stacked { grid-auto-rows: 2px; row-gap: 0; }
 .moment-card { scroll-margin-top: 90px; }
-.moment-body, #moment-message {
+.moment-body, .guest-comments {
   padding: 18px;
   border-radius: 12px;
   background: var(--anzhiyu-card-bg);
@@ -524,26 +524,52 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 }
 .moment-meta :is(time,span) { background: var(--anzhiyu-background); border-radius: 14px; padding: 2px 10px; }
 .moment-meta span i { margin-right: 4px; }
-.moment-meta :is(a,button), .moment-quote button {
+.moment-meta :is(a,button), .guest-quote button {
   cursor: pointer; background: none; color: var(--anzhiyu-secondtext); display: grid; place-items: center;
   border-radius: 8px; width: 32px; height: 32px; padding: 0;
 }
-.moment-meta button { margin-left: auto; }
-.moment-meta :is(a,button):hover, .moment-quote button:hover { background: var(--anzhiyu-theme); color: var(--anzhiyu-white); }
-#moment-message { margin-top: 8px; scroll-margin-top: 90px; }
-#moment-message h2 { font-size: 22px; }
-#moment-message textarea {
-  display: block; width: 100%; border: var(--style-border); border-radius: 9px; font: inherit;
-  background: var(--anzhiyu-background); color: inherit; padding: 12px; margin: 12px 0; resize: vertical;
+.moment-meta [data-copy] { margin-left: auto; }
+.moment-meta :is(a,button):hover, .guest-quote button:hover { background: var(--anzhiyu-theme); color: var(--anzhiyu-white); }
+#guest-comments { margin-top: 20px; scroll-margin-top: 86px; line-height: 1.65; font-size: 15px; }
+#guest-comments [hidden], #guest-comments .guest-trap { display: none !important; }
+#guest-comments h2 { display: flex; gap: 9px; align-items: center; margin: 0; font-size: 21px; color: inherit; }
+#guest-comments :is(h2 i, a, button), #guest-comments .guest-item p span { color: var(--anzhiyu-lighttext); }
+#guest-comments button { font: inherit; background: none; cursor: pointer; }
+#guest-comments button:disabled { opacity: .6; cursor: wait; }
+#guest-comments :is(.guest-notice, .guest-status, .guest-heading a, .guest-heading button, .guest-toolbar, .guest-meta time) {
+  font-size: 13px;
 }
-#moment-message textarea:focus { outline: 2px solid var(--anzhiyu-theme); }
-.moment-quote { border-left: 3px solid var(--anzhiyu-theme); padding-left: 12px; margin-top: 12px; }
-.moment-quote span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.moment-quote button { flex-shrink: 0; font-size: 20px; }
-.moment-actions { font-size: 13px; color: var(--anzhiyu-secondtext); }
-.moment-actions button {
+#guest-comments :is(.guest-notice,.guest-status) { margin: 8px 0 14px; color: var(--anzhiyu-secondtext); }
+#guest-comments .guest-status.error { color: var(--anzhiyu-red); }
+#guest-comments .guest-editor { padding: 13px; border: var(--style-border); border-radius: 11px; background: var(--anzhiyu-background); }
+#guest-comments .guest-editor:focus-within { border-color: var(--anzhiyu-theme); }
+#guest-comments textarea, #guest-comments input {
+  display: block; width: 100%; min-width: 0; border: 0; border-radius: 6px; font: inherit;
+  background: transparent; color: inherit; padding: 6px; resize: vertical;
+}
+#guest-comments :is(input,textarea):focus { outline: 1px solid var(--anzhiyu-theme-op); }
+.guest-quote { border-left: 3px solid var(--anzhiyu-theme); padding-left: 12px; margin-bottom: 8px; }
+.guest-quote span, .guest-source { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guest-quote button { flex-shrink: 0; font-size: 20px; }
+.guest-toolbar { color: var(--anzhiyu-secondtext); padding-top: 10px; border-top: var(--style-border); white-space: nowrap; }
+#guest-comments .guest-toolbar button {
   background: var(--anzhiyu-theme); color: var(--anzhiyu-white); padding: 9px 18px;
   white-space: nowrap; border-radius: 9px; cursor: pointer;
+}
+#guest-comments .guest-heading strong { font-size: 16px; }
+.guest-list { color: var(--anzhiyu-secondtext); padding-top: 10px; overflow-wrap: anywhere; }
+.guest-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.guest-meta button { margin-left: auto; }
+.guest-item { padding: 14px 0; border-top: var(--style-border); }
+#guest-comments .guest-item p { white-space: pre-wrap; margin: 8px 0 0; color: var(--anzhiyu-fontcolor); }
+.guest-meta strong { color: var(--anzhiyu-fontcolor); }
+.guest-source { font-size: 13px; padding: 6px 0 0; }
+.guest-more { display: block; margin: 8px auto; }
+@media (max-width: 480px) {
+  #guest-comments { padding: 14px; }
+  #guest-comments .guest-toolbar { gap: 5px; flex-wrap: wrap; }
+  #guest-comments .guest-toolbar input { flex: 1 1 100%; }
+  #guest-comments .guest-toolbar button { padding: 8px 12px; }
 }
 body:has(#moment-viewer[open]) { overflow: hidden; }
 #moment-viewer {

@@ -69,11 +69,7 @@
       const distance = touchX - e.changedTouches[0].clientX
       if (Math.abs(distance) > 60) show(distance > 0 ? 1 : -1)
     })
-    const form = page.querySelector('#moment-message form')
-    const quote = form.querySelector('.moment-quote')
-    const text = form.querySelector('textarea')
     const url = id => location.origin + '/essay/#' + id
-    let reply
     page.addEventListener('click', async e => {
       const image = e.target.closest('.moment-images a')
       const copy = e.target.closest('[data-copy]')
@@ -88,26 +84,7 @@
           await navigator.clipboard.writeText(link)
           anzhiyu.snackbarShow('已复制这条即刻的链接')
         } catch { window.prompt('复制这条即刻的链接', link) }
-      } else if (e.target.closest('.moment-reply')) {
-        e.preventDefault()
-        reply = e.target.closest('.moment-card')
-        quote.querySelector('span').textContent = reply.querySelector('p').textContent
-        quote.hidden = false
-        text.focus({ preventScroll: true })
-        form.scrollIntoView({ block: 'center' })
       }
-    })
-    quote.querySelector('button').addEventListener('click', () => {
-      reply = null
-      quote.hidden = true
-      text.focus()
-    })
-    form.addEventListener('submit', e => {
-      e.preventDefault()
-      const body = text.value.trim()
-      if (!body) return text.focus()
-      const context = reply ? '\n\n回复：' + quote.querySelector('span').textContent.slice(0, 160) + '\n' + url(reply.id) : ''
-      location.href = form.action + '?subject=' + encodeURIComponent('回复歌元式的即刻') + '&body=' + encodeURIComponent(body + context)
     })
     cleanup = () => observer.disconnect()
   }
