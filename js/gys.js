@@ -8,7 +8,11 @@ document.addEventListener('click', event => {
         event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close()
   }
   if (event.target.closest('.gys-mode')) {
+    const previous = window.Snackbar?.current
     document.querySelector('#console .darkmode_switchbutton')?.click()
+    // The theme shows a full-width notice over the toggle during the click.
+    const notice = window.Snackbar?.current
+    if (notice && notice !== previous) notice.classList.add('gys-mode-notice')
   }
 })
 
