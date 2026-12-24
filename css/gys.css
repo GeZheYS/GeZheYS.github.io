@@ -258,7 +258,32 @@ body .snackbar-container.gys-mode-notice { pointer-events: none; }
   cursor: pointer;
 }
 body:has(#wechat-dialog[open]) { overflow: hidden; }
-.back-menu-item-icon[src^="/brand/"], .flink-list-item img[src^="/brand/"] { background: #297fc5; padding: 4px; }
+/* Use the header's foreground colour on light, dark and cover backgrounds. */
+#blog_name .back-home-button > .anzhiyu-icon-grip-vertical::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 0 10px 10px 0;
+  border-radius: 3px;
+  background: currentColor;
+  box-shadow: 10px 0, 0 10px, 10px 10px;
+}
+.back-menu-list-groups .back-menu-list .back-menu-item img.back-menu-item-icon {
+  flex: none;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+.back-menu-list-groups .back-menu-list .back-menu-item img[src="/img/iconfont.png"] {
+  background: transparent;
+  border-radius: 0;
+}
+.back-menu-list-groups .back-menu-list .back-menu-item img[src="/brand/github.svg"] {
+  background: #101114;
+  padding: 2px;
+  border-radius: 50%;
+}
+.flink-list-item img[src^="/brand/"] { background: #297fc5; padding: 4px; }
 img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 #page-header.post-bg #post-top-cover {
   transform: none;
