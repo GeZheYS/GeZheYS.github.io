@@ -114,6 +114,8 @@
             
             <tag> Hexo </tag>
             
+            <tag> 指北 </tag>
+            
         </tags>
       
     </entry>
@@ -132,14 +134,12 @@
           
           <category> 学习笔记 </category>
           
-          <category> 转载内容 </category>
+          <category> 优质推荐 </category>
           
       </categories>
       
       
         <tags>
-            
-            <tag> 二进制 </tag>
             
             <tag> 计算机基础 </tag>
             
@@ -161,7 +161,7 @@
           
           <category> 学习笔记 </category>
           
-          <category> 转载内容 </category>
+          <category> 优质推荐 </category>
           
       </categories>
       
@@ -188,10 +188,14 @@
           
           <category> 优质推荐 </category>
           
-          <category> 转载内容 </category>
-          
       </categories>
       
+      
+        <tags>
+            
+            <tag> 指北 </tag>
+            
+        </tags>
       
     </entry>
     
