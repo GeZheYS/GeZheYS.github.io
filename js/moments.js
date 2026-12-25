@@ -44,7 +44,7 @@
       }
     })
 
-    const viewer = page.querySelector('dialog')
+    const viewer = page.querySelector('#moment-viewer')
     const photo = viewer.querySelector('img')
     let photos = [], position = 0
     function show(step) {
