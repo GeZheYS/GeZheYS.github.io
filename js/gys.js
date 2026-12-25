@@ -1,3 +1,15 @@
+// Keep floating tools clear of the last contact on narrow screens.
+const contactVisibility = new IntersectionObserver(([entry]) => {
+  document.getElementById('rightside')?.classList.toggle('above-contacts', entry.isIntersecting)
+})
+function observeContacts() {
+  contactVisibility.disconnect()
+  const contacts = document.getElementById('footer_deal')
+  if (contacts) contactVisibility.observe(contacts)
+}
+document.addEventListener('pjax:complete', observeContacts)
+observeContacts()
+
 // Delegate across PJAX replacements and keep the theme's built-in preference storage.
 document.addEventListener('click', event => {
   if (event.target.closest('#card-wechat')) {
