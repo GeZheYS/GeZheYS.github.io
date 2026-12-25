@@ -783,6 +783,14 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 .guest-avatar { display:grid; place-items:center; position:absolute; left:15px; top:14px; border-radius:50%; width:42px; height:42px; background:var(--anzhiyu-theme-op); color:var(--anzhiyu-lighttext); font-weight:bold; }
 .guest-meta button { margin-left:auto; }
 .guest-meta strong { color:var(--anzhiyu-fontcolor); }
+.guest-owner-panel { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px; font-size:14px; color:var(--anzhiyu-lighttext); }
+#guest-comments .guest-owner-panel button { text-decoration:underline; text-underline-offset:3px; }
+#guest-comments .guest-owner-badge {
+  display:inline-flex; align-items:center; gap:3px; vertical-align:middle; margin-left:6px;
+  padding:2px 6px; border-radius:6px; background:#4058de; color:white;
+  font-size:12px; font-weight:600; line-height:1.35; white-space:nowrap;
+}
+.guest-owner-badge::before { content:'✓'; font-weight:800; }
 .guest-meta time, .guest-context, .guest-source { font-size:13px; }
 .guest-context { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
 .guest-context span + span::before { content:'·'; margin-right:10px; }

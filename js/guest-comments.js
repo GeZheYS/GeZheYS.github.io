@@ -49,6 +49,70 @@
       if (!res.ok) throw new Error(data.error)
       return data
     }
+    const ownerPanel = root.querySelector('.guest-owner-panel')
+    const ownerExit = ownerPanel.querySelector('button')
+    const sessionKey = 'gys-owner-session'
+    let ownerToken, checking = false
+    function signedOut(message = '') {
+      ownerToken = undefined
+      try { sessionStorage.removeItem(sessionKey) } catch {}
+      ownerPanel.hidden = true
+      form.elements.nickname.readOnly = false
+      form.elements.nickname.value = ''
+      if (message) inform(message, true)
+    }
+    async function authenticate() {
+      let proof
+      if (location.hash.startsWith('#gys-login-')) {
+        proof = location.hash.slice('#gys-login-'.length)
+        history.replaceState(history.state, '', location.pathname + '#guest-comments')
+      }
+      let token
+      try { token = sessionStorage.getItem(sessionKey) } catch {}
+      if (!proof && !token) return
+      checking = true
+      ownerPanel.hidden = false
+      ownerExit.hidden = true
+      ownerPanel.querySelector('span').textContent = '正在验证博主身份…'
+      update()
+      try {
+        if (proof) {
+          const result = await request({version:2, action:'login', proof})
+          token = result.token
+          if (!token) throw Error('owner')
+          sessionStorage.setItem(sessionKey, token)
+        } else {
+          await request({version:2, action:'check', ownerToken:token})
+        }
+        ownerToken = token
+        form.elements.nickname.value = '歌元式'
+        form.elements.nickname.readOnly = true
+        ownerExit.hidden = false
+        ownerPanel.querySelector('span').textContent = '正在以博主身份评论'
+        if (proof) root.scrollIntoView({block:'start'})
+      } catch {
+        if (!controller.signal.aborted) signedOut('未能验证博主身份，请重新打开专属登录文件。')
+      } finally {
+        checking = false
+        update()
+      }
+    }
+    ownerExit.onclick = async () => {
+      if (!ownerToken || posting || checking) return
+      checking = true
+      update()
+      try {
+        await request({version:2, action:'logout', ownerToken})
+        signedOut()
+        inform('已退出博主身份。')
+      } catch (e) {
+        if (e.message === 'owner') signedOut()
+        else inform('退出未完成，请重试。', true)
+      } finally {
+        checking = false
+        update()
+      }
+    }
     function reply(label, id, anchor) {
       parent = id
       moment = anchor
@@ -158,7 +222,7 @@
             photo = jpeg.split(',')[1]
             attachment.querySelector('img').src = jpeg
             attachment.hidden = false
-            inform('图片已就绪，审核通过后展示。')
+            inform('图片已就绪，发送后立即公开。')
             return
           }
         }
@@ -204,6 +268,11 @@
       const respond = element('button', '回复')
       respond.type = 'button'
       respond.onclick = () => reply('回复 ' + item.nickname + ' · ' + item.content, item.id)
+      if (item.is_owner === true) {
+        const badge = element('span', '博主', 'guest-owner-badge')
+        badge.title = '已验证博主身份'
+        name.append(badge)
+      }
       meta.append(avatar, name, time, respond)
       row.append(meta)
       if (item.moment) {
@@ -256,7 +325,8 @@
     const update = () => {
       refresh.disabled = more.disabled = loading || posting
       choose.disabled = remove.disabled = processing || posting
-      submit.disabled = processing || posting || (!input.value.trim() && !photo) || !form.elements.nickname.value.trim()
+      ownerExit.disabled = checking || posting
+      submit.disabled = checking || processing || posting || (!input.value.trim() && !photo) || !form.elements.nickname.value.trim()
       submit.textContent = posting ? '发送中…' : '发送'
     }
     async function read(append = false, feedback = '') {
@@ -285,13 +355,13 @@
     more.onclick = () => { currentRead = read(true) }
     form.onsubmit = async e => {
       e.preventDefault()
-      if (posting || processing) return
+      if (checking || posting || processing) return
       if (!input.value.trim() && !photo) return input.focus()
       if (!form.elements.nickname.value.trim()) return form.elements.nickname.focus()
       posting = true
       update()
       inform('')
-      const payload = { ...Object.fromEntries(new FormData(form)), parent, moment, photo, version: 2 }
+      const payload = { ...Object.fromEntries(new FormData(form)), parent, moment, photo, ownerToken, version: 2 }
       for (const key of ['nickname', 'email', 'url']) payload[key] = payload[key].trim()
       if (payload.url && !/^https?:\/\//i.test(payload.url)) {
         inform('网址请以 https:// 或 http:// 开头。', true)
@@ -302,17 +372,19 @@
       input.readOnly = true
       try {
         const result = await request(payload)
+        if (!result.published) throw Error('refresh')
         clearImage()
         input.value = ''
         input.oninput()
         quote.hidden = true
         parent = moment = null
-        if (result.published) {
-          if (loading) await currentRead
-          await read(false, '评论已公开。')
-        }
-        else inform('评论已提交，审核通过后会公开显示。')
+        if (loading) await currentRead
+        await read(false, '评论已公开。')
       } catch (error) {
+        if (error.message === 'owner') {
+          signedOut('博主身份已失效，评论未发送。请保存草稿后重新登录。')
+          return
+        }
         const errors = {
           rate: '发言太频繁，请稍后再试。',
           gone: '原评论已不可用，请取消回复后重试。',
@@ -328,6 +400,7 @@
         update()
       }
     }
+    authenticate()
     let currentRead = read()
   }
   document.addEventListener('pjax:complete', init)
