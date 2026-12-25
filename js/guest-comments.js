@@ -64,18 +64,147 @@
       reply('回复即刻 · ' + card.querySelector('p').textContent, null, card.id)
     })
     quote.querySelector('button').onclick = () => reply()
-    input.oninput = () => { count.textContent = input.value.length + ' / 500' }
+    const preview = form.querySelector('.guest-text')
+    const attachment = form.querySelector('.guest-attachment')
+    const picker = form.querySelector('[data-file]')
+    const choose = form.querySelector('[data-choose]')
+    const emoji = form.querySelector('[data-emoji]')
+    const faces = form.querySelector('#guest-emojis')
+    const viewer = root.querySelector('.guest-viewer')
+    let photo = '', processing = false
+
+    function toggle(button, open) {
+      button.setAttribute('aria-expanded', String(open))
+      root.querySelector('#' + button.getAttribute('aria-controls')).hidden = !open
+    }
+    root.querySelectorAll('[aria-controls]').forEach(button => {
+      button.onclick = () => toggle(button, button.getAttribute('aria-expanded') !== 'true')
+    })
+    form.onkeydown = e => {
+      if (e.key === 'Escape' && !faces.hidden) {
+        toggle(emoji, false)
+        input.focus()
+      }
+    }
+    for (const face of '😀 😄 😁 😂 🤣 🥹 😊 😇 😉 😍 🥰 😋 😎 🤩 🥳 😘 🤗 🤔 🤭 🫡 😅 😭 😮 😴 🙃 🫠 😤 😳 🥺 🤯 👀 🐱 🐶 🐼 🌷 🍀 ☀️ 🌙 ⭐ 🌈 🔥 🎉 ❤️ 💡 👍 👏 🙏 🤝 🚀 ☕'.split(' ')) {
+      const button = element('button', face)
+      button.type = 'button'
+      button.onclick = () => {
+        if (posting) return
+        const start = input.selectionStart, end = input.selectionEnd
+        if (input.value.length - end + start + face.length > input.maxLength) return
+        input.setRangeText(face, start, end, 'end')
+        toggle(emoji, false)
+        input.focus()
+        input.oninput()
+      }
+      faces.append(button)
+    }
+    // A small, text-only Markdown subset. Never interpret HTML or embedded URLs.
+    function format(container, text) {
+      const pieces = text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g)
+      const fragment = document.createDocumentFragment()
+      pieces.forEach((part, index) => {
+        if (index % 2 === 0) return fragment.append(part)
+        const bold = part.startsWith('**')
+        const tag = bold ? 'strong' : part.startsWith('*') ? 'em' : 'code'
+        fragment.append(element(tag, part.slice(bold ? 2 : 1, bold ? -2 : -1)))
+      })
+      container.replaceChildren(fragment)
+    }
+    input.oninput = () => {
+      count.textContent = input.value.length + '/' + input.maxLength
+      format(preview, input.value)
+      update()
+    }
+    form.oninput = () => update()
+    choose.onclick = () => picker.click()
+    const remove = form.querySelector('[data-remove]')
+    function clearImage() {
+      photo = ''
+      attachment.hidden = true
+      attachment.querySelector('img').removeAttribute('src')
+      picker.value = ''
+      update()
+    }
+    remove.onclick = clearImage
+    async function addImage(file) {
+      if (posting || processing || !file) return
+      picker.value = ''
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        return inform('请选择一张不超过 5 MB 的 JPG、PNG 或 WebP 图片。', true)
+      }
+      processing = true
+      update()
+      inform('正在压缩图片…')
+      const objectURL = URL.createObjectURL(file)
+      try {
+        const img = new Image()
+        img.src = objectURL
+        await img.decode()
+        const w = img.naturalWidth, h = img.naturalHeight
+        if (!w || !h || w * h > 25000000) throw Error()
+        const canvas = document.createElement('canvas')
+        const ctx = canvas.getContext('2d')
+        for (const limit of [1280, 960, 720, 480, 320]) {
+          const scale = Math.min(1, limit / Math.max(w, h))
+          canvas.width = Math.max(1, Math.round(w * scale))
+          canvas.height = Math.max(1, Math.round(h * scale))
+          ctx.fillStyle = '#fff'
+          ctx.fillRect(0, 0, canvas.width, canvas.height)
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+          const jpeg = canvas.toDataURL('image/jpeg', .8)
+          if (jpeg.startsWith('data:image/jpeg;base64,') && jpeg.length < 218470) {
+            photo = jpeg.split(',')[1]
+            attachment.querySelector('img').src = jpeg
+            attachment.hidden = false
+            inform('图片已就绪，审核通过后展示。')
+            return
+          }
+        }
+        throw Error()
+      } catch {
+        inform('无法处理图片，请换用尺寸更小的 JPG、PNG 或 WebP。', true)
+      } finally {
+        URL.revokeObjectURL(objectURL)
+        processing = false
+        update()
+      }
+    }
+    picker.onchange = () => addImage(picker.files[0])
+    input.onpaste = e => {
+      const file = e.clipboardData?.files[0]
+      if (file) { e.preventDefault(); addImage(file) }
+    }
+    form.ondragover = e => { if (e.dataTransfer.types.includes('Files')) e.preventDefault() }
+    form.ondrop = e => {
+      if (!e.dataTransfer.files.length) return
+      e.preventDefault()
+      addImage(e.dataTransfer.files[0])
+    }
+    viewer.onclick = () => viewer.close()
+    viewer.onclose = () => viewer.querySelector('img').removeAttribute('src')
 
     function render(item) {
       const row = element('article', '', 'guest-item')
       const meta = element('div', '', 'guest-meta')
+      const avatar = element('span', Array.from(item.nickname)[0], 'guest-avatar')
+      avatar.setAttribute('aria-hidden', 'true')
       const name = element('strong', item.nickname)
+      if (/^https?:\/\//i.test(item.website)) {
+        const site = element('a', item.nickname)
+        site.href = item.website
+        site.target = '_blank'
+        site.rel = 'noopener noreferrer nofollow ugc'
+        site.title = '访问个人网站'
+        name.replaceChildren(site)
+      }
       const time = element('time', new Date(item.created_at).toLocaleString('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }))
       time.dateTime = item.created_at
       const respond = element('button', '回复')
       respond.type = 'button'
       respond.onclick = () => reply('回复 ' + item.nickname + ' · ' + item.content, item.id)
-      meta.append(name, time, respond)
+      meta.append(avatar, name, time, respond)
       row.append(meta)
       if (item.moment) {
         const card = document.getElementById(item.moment)
@@ -85,14 +214,50 @@
           row.append(link)
         }
       }
-      const body = element('p', item.content)
+      const body = element('div', '', 'guest-text')
+      format(body, item.content)
+      if (/^(?:\p{Extended_Pictographic}\uFE0F?){1,3}$/u.test(item.content)) body.classList.add('guest-large-emoji')
       if (item.replying_to) body.prepend(element('span', '回复 ' + item.replying_to + '　'))
       row.append(body)
+      if (item.has_photo) {
+        const photoLink = element('button', '', 'guest-photo')
+        photoLink.type = 'button'
+        photoLink.setAttribute('aria-label','查看评论图片')
+        const img = document.createElement('img')
+        const src = new URL(service, location.origin)
+        src.searchParams.set('thread', thread)
+        src.searchParams.set('image', item.id)
+        img.loading = 'lazy'
+        img.alt = '评论配图'
+        img.referrerPolicy = 'no-referrer'
+        img.src = src.href
+        photoLink.append(img)
+        photoLink.onclick = () => {
+          viewer.querySelector('img').src = img.src
+          viewer.showModal()
+        }
+        row.append(photoLink)
+      }
+      const info = element('div', '', 'guest-context')
+      let region
+      if (item.country && Intl.DisplayNames) {
+        try { region = new Intl.DisplayNames(['zh-CN'], {type:'region', fallback:'none'}).of(item.country) } catch {}
+      }
+      for (const [label, value] of [['地区',region], ['系统',item.os], ['浏览器',item.browser]]) {
+        if (value) {
+          const detail = element('span', value)
+          detail.title = label
+          info.append(detail)
+        }
+      }
+      if (info.childElementCount) row.append(info)
       return row
     }
     const update = () => {
-      refresh.disabled = more.disabled = submit.disabled = loading || posting
-      submit.textContent = posting ? '正在发表…' : '发表评论'
+      refresh.disabled = more.disabled = loading || posting
+      choose.disabled = remove.disabled = processing || posting
+      submit.disabled = processing || posting || (!input.value.trim() && !photo) || !form.elements.nickname.value.trim()
+      submit.textContent = posting ? '发送中…' : '发送'
     }
     async function read(append = false, feedback = '') {
       if (loading) return
@@ -107,7 +272,7 @@
         if (!total) list.textContent = '还没有留言，来写下第一条吧。'
         root.querySelector('[data-total]').textContent = total
         more.hidden = list.children.length >= total || !items.length
-        inform(feedback)
+        if (feedback || !status.textContent || status.textContent.includes('加载')) inform(feedback)
       } catch {
         if (!list.children.length) list.textContent = ''
         inform(feedback + '评论暂时无法加载，请点击刷新。', true)
@@ -116,30 +281,45 @@
         update()
       }
     }
-    refresh.onclick = () => read()
-    more.onclick = () => read(true)
+    refresh.onclick = () => { currentRead = read() }
+    more.onclick = () => { currentRead = read(true) }
     form.onsubmit = async e => {
       e.preventDefault()
-      if (loading || posting) return
-      if (!input.value.trim()) return input.focus()
+      if (posting || processing) return
+      if (!input.value.trim() && !photo) return input.focus()
+      if (!form.elements.nickname.value.trim()) return form.elements.nickname.focus()
       posting = true
       update()
       inform('')
-      const payload = { ...Object.fromEntries(new FormData(form)), parent, moment }
+      const payload = { ...Object.fromEntries(new FormData(form)), parent, moment, photo, version: 2 }
+      for (const key of ['nickname', 'email', 'url']) payload[key] = payload[key].trim()
+      if (payload.url && !/^https?:\/\//i.test(payload.url)) {
+        inform('网址请以 https:// 或 http:// 开头。', true)
+        posting = false
+        update()
+        return
+      }
       input.readOnly = true
       try {
         const result = await request(payload)
+        clearImage()
         input.value = ''
         input.oninput()
         quote.hidden = true
         parent = moment = null
-        if (result.published) await read(false, '评论已公开。')
+        if (result.published) {
+          if (loading) await currentRead
+          await read(false, '评论已公开。')
+        }
         else inform('评论已提交，审核通过后会公开显示。')
       } catch (error) {
         const errors = {
           rate: '发言太频繁，请稍后再试。',
           gone: '原评论已不可用，请取消回复后重试。',
-          invalid: '请检查昵称和评论内容。'
+          invalid: '请检查昵称、邮箱、网址和评论内容。网址请填写完整的 HTTP 或 HTTPS 地址。',
+          photo: '图片格式不支持，请更换图片。',
+          capacity: '评论图片空间暂满，请移除图片后发送文字。',
+          refresh: '评论区已升级，请保存草稿并刷新页面。'
         }
         inform(errors[error.message] || '暂时无法确认发表结果，内容已保留。请先刷新评论。', true)
       } finally {
@@ -148,7 +328,7 @@
         update()
       }
     }
-    read()
+    let currentRead = read()
   }
   document.addEventListener('pjax:complete', init)
   init()
