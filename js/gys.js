@@ -44,11 +44,44 @@ window.addEventListener('load', refreshBlogControls)
 window.addEventListener('resize', refreshBlogControls)
 document.addEventListener('pjax:complete', refreshBlogControls)
 
+function initNoticeReader() {
+  const reader = document.getElementById('notice-reader')
+  if (!reader || reader.dataset.ready) return
+  reader.dataset.ready = 'true'
+  const articles = [...reader.children]
+  const buttons = [...document.querySelectorAll('#announcements .notice-index button')]
+  const sync = () => {
+    const atEnd = reader.scrollTop + reader.clientHeight >= reader.scrollHeight - 1
+    const active = atEnd && reader.scrollTop > 0 ? articles.length - 1 :
+      articles.findLastIndex(article => article.offsetTop <= reader.scrollTop + 16)
+    buttons.forEach((button, i) => {
+      if (i === active) button.setAttribute('aria-current', 'true')
+      else button.removeAttribute('aria-current')
+    })
+  }
+  reader.addEventListener('scroll', sync, { passive: true })
+  sync()
+}
+// The new page can already be interactive before PJAX finishes loading its images.
+document.addEventListener('click', event => {
+  const button = event.target.closest('.notice-index button')
+  if (!button) return
+  initNoticeReader()
+  const reader = document.getElementById('notice-reader')
+  const index = [...button.parentElement.children].indexOf(button)
+  reader.scrollTop = reader.children[index].offsetTop
+  if (reader.getBoundingClientRect().top > window.innerHeight * .6) {
+    reader.scrollIntoView({ block: 'nearest' })
+  }
+})
+document.addEventListener('pjax:complete', initNoticeReader)
+initNoticeReader()
+
 // PJAX scrolls to the absolute offset, ignoring the sticky navigation bar.
 document.addEventListener('pjax:complete', () => {
-  if (!document.getElementById('gys-updates')) return
+  if (!document.querySelector('#gys-updates, #announcements')) return
   requestAnimationFrame(() => {
     const entry = document.getElementById(location.hash.slice(1))
-    if (entry?.matches('.gys-release')) entry.scrollIntoView({ behavior: 'instant' })
+    if (entry?.matches('.gys-release, #announcements')) entry.scrollIntoView({ behavior: 'instant' })
   })
 })

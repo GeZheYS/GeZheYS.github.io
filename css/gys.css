@@ -112,6 +112,8 @@ body .snackbar-container.gys-mode-notice { pointer-events: none; }
   mask: var(--sun) center / contain no-repeat;
 }
 #category-bar-next[hidden] { display: none; }
+/* No destination for the jump control while the homepage fits on one page. */
+#pagination:has(.toPageGroup):not(:has(a.page-number, a.next, a.prev)) { display: none; }
 #category-bar #catalog-bar { width: 100%; }
 #category-bar #catalog-list { overflow-x: auto; scrollbar-width: none; }
 #catalog-bar .catalog-more { margin-left: auto; }
@@ -430,6 +432,104 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
   border-radius: 10px;
 }
 #gys-about .gys-stats a.gys-shuffle:hover { background: white; color: #3655d9; text-decoration: none; }
+#gys-about .gys-notices {
+  grid-column: 1 / -1;
+  scroll-margin-top: 82px;
+  min-width: 0;
+}
+#notice-title i { color: var(--anzhiyu-lighttext); font-size: 20px; }
+.notice-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0,1fr);
+  gap: 26px;
+  margin-top: 20px;
+  --reader-height: clamp(320px, 46vh, 440px);
+}
+.notice-index, .notice-reader {
+  overflow-y: auto;
+  max-height: var(--reader-height);
+  scrollbar-width: thin;
+  scrollbar-color: var(--anzhiyu-lighttext) var(--anzhiyu-background);
+}
+.notice-reader {
+  position: relative;
+  overflow-wrap: anywhere;
+  border-left: var(--style-border);
+  padding: 0 22px 0 26px;
+  scrollbar-gutter: stable;
+}
+.notice-reader::-webkit-scrollbar { width: 6px; }
+.notice-reader::-webkit-scrollbar-thumb { border-radius: 8px; background: var(--anzhiyu-lighttext); }
+.notice-index button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  line-height: 1.55;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+}
+.notice-index button + button { margin-top: 6px; }
+.notice-index button[aria-current] {
+  color: var(--anzhiyu-lighttext);
+  border-color: currentColor;
+  background: var(--anzhiyu-background);
+}
+.notice-layout :focus-visible { outline: 2px solid var(--anzhiyu-lighttext); outline-offset: -2px; }
+.notice-index img { flex: none; width: 50px; height: 50px; object-fit: cover; border-radius: 9px; }
+.notice-index time, .gys-notice-page time {
+  display: block;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--anzhiyu-secondtext);
+}
+.notice-index strong { font-size: 15px; }
+.notice-index small {
+  display: inline-flex;
+  align-items: center;
+  background: var(--anzhiyu-theme);
+  color: white;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 12px;
+  margin-right: 7px;
+}
+#gys-about .notice-index small i { margin-right: 4px; font-size: 10px; }
+[data-theme="dark"] .notice-index small { color: #241b08; }
+.notice-reader article + article { margin-top: 26px; padding-top: 24px; border-top: var(--style-border); }
+.notice-reader header, .gys-notice-page > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.notice-reader header h3 { color: inherit; font-size: 21px; margin: 0; line-height: 1.45; }
+.notice-reader a, .gys-notice-page > header a { color: var(--anzhiyu-lighttext); }
+.notice-reader header a, .gys-notice-page > header a { font-size: 14px; font-weight: 600; }
+#gys-about .notice-body :is(h2,h3,h4) { color: inherit; margin: 20px 0 0; font-size: 17px; }
+#gys-about .notice-body p { margin-top: 8px; line-height: 1.95; font-size: 15px; }
+.notice-body img { max-width: 100%; }
+#page.gys-notice-page { max-width: 900px; margin-inline: auto; }
+@media (max-width: 900px) {
+  .notice-layout { grid-template-columns: minmax(0,1fr); gap: 16px; margin-top: 14px; }
+  .notice-index { max-height: 186px; }
+  .notice-index button { padding: 8px 10px; }
+  .notice-index img { width: 42px; height: 42px; }
+  .notice-reader { border-left: 0; border-top: var(--style-border); padding: 0 12px 0 0; }
+  .notice-reader article:first-child { padding-top: 14px; }
+  .notice-reader header h3 { font-size: 18px; }
+  .notice-reader header a { font-size: 13px; }
+}
+@media (max-width: 480px) {
+  #gys-about .gys-notices { padding-right: 28px; }
+}
 .gys-history p { display: flex; gap: 18px; font-size: 15px; }
 .gys-history time { color: var(--anzhiyu-secondtext); font-variant-numeric: tabular-nums; flex: none; }
 .gys-history nav { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; }

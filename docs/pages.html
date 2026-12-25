@@ -116,10 +116,14 @@
 <p>每次新增功能时，在同一文件的 <code>updates</code> 列表最上方添加一条记录。用唯一的英文短标识作为 <code>id</code>，用一句话概述变化，在 <code>changes</code> 中按类别写出详情。保留旧记录。<a href="/about/#updates">关于本站</a> 自动取前五条，<a href="/update/">更新日志</a> 展示完整时间线。</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">cover:</span> <span class="string">https://picbed.gys.zone/img/p61.webp</span></span><br><span class="line"><span class="attr">avatarSkills:</span></span><br><span class="line">  <span class="attr">left:</span> [<span class="string">产品思考</span>, <span class="string">设计笔记</span>]</span><br><span class="line">  <span class="attr">right:</span> [<span class="string">开发实践</span>, <span class="string">生活随笔</span>]</span><br><span class="line"><span class="attr">updates:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">date:</span> <span class="string">&#x27;2026-12-23&#x27;</span></span><br><span class="line">    <span class="attr">id:</span> <span class="string">explore</span></span><br><span class="line">    <span class="attr">text:</span> <span class="string">重做「关于本站」，新增「随便逛逛」。</span></span><br><span class="line">    <span class="attr">changes:</span></span><br><span class="line">      <span class="string">新功能:</span></span><br><span class="line">        <span class="bullet">-</span> <span class="string">在「关于」菜单中点击「随便逛逛」，随机阅读公开文章。</span></span><br></pre></td></tr></table></figure>
 <p>文章、分类和标签数在构建时自动统计。「随便逛逛」会跳过加密和隐藏文章。如果有其他文章不适合随机推荐，可在那篇文章的 Front-matter 中加上 <code>random: false</code>。</p>
+<h2 id="网站公告"><a href="#网站公告" class="headerlink" title="网站公告"></a>网站公告</h2><p><a href="/about/#announcements">关于本站的公告区</a> 从 <code>source/notices/</code> 读取独立页面。点击目录可在公告区内定位全文，点击「原文与评论」打开独立页面。公告不计入普通文章、分类和归档。</p>
+<p>新增公告时，在这个目录新建 Markdown 文件，填写标题、发布时间、封面和独立地址，再写正文。发布时间越晚，排序越靠前。将 <code>notice_pinned</code> 设为 <code>true</code> 可把公告排在最前，当前置顶的是《再述初心》。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">layout:</span> <span class="string">site_notice</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">公告标题</span></span><br><span class="line"><span class="attr">date:</span> <span class="number">2026-12-24 10:00:00</span></span><br><span class="line"><span class="attr">permalink:</span> <span class="number">2026</span><span class="string">/12/24/site-news/</span></span><br><span class="line"><span class="attr">cover:</span> <span class="string">https://picbed.gys.zone/img/p63.webp</span></span><br><span class="line"><span class="attr">notice_pinned:</span> <span class="literal">false</span></span><br><span class="line"><span class="attr">top_img:</span> <span class="literal">false</span></span><br><span class="line"><span class="attr">aside:</span> <span class="literal">false</span></span><br></pre></td></tr></table></figure>
+<p>每篇公告使用不同的地址，发布后保留原来的 <code>permalink</code>，以便旧链接和评论继续使用。</p>
 <h2 id="新建独立页"><a href="#新建独立页" class="headerlink" title="新建独立页"></a>新建独立页</h2><p>在博客目录运行 <code>npx hexo new page &quot;notes&quot;</code>，编辑生成的 <code>source/notes/index.md</code>。构建后先打开 <code>/notes/</code> 验证，再把路径加到 <a href="/docs/#导航配置">导航菜单</a>。</p>
 </article>
       <footer>
-        <div class="stamp">歌元式 · gys.zone <a href="/update/">更新日志</a> <time datetime="2026-12-23">最后更新于 2026-12-23</time></div>
+        <div class="stamp">歌元式 · gys.zone <a href="/update/">更新日志</a> <time datetime="2026-12-24">最后更新于 2026-12-24</time></div>
         <nav aria-label="相邻章节">
           <a href="/docs/links.html"><small>上一页</small>友情链接</a>
           <a class="next" href="/docs/pictures.html"><small>下一页</small>个人图床</a>
@@ -132,6 +136,8 @@
         <a href="#留言板" class="level-2">留言板</a>
       
         <a href="#关于页" class="level-2">关于页</a>
+      
+        <a href="#网站公告" class="level-2">网站公告</a>
       
         <a href="#新建独立页" class="level-2">新建独立页</a>
       
