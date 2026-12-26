@@ -125,18 +125,15 @@ body .snackbar-container.gys-mode-notice { pointer-events: none; }
   box-shadow: var(--anzhiyu-shadow-main);
 }
 #nav #menus .menus_item .site-page:focus-visible { outline: 2px solid var(--anzhiyu-main); }
-.anzhiyu-icon-wechat { --brand: url('/brand/wechat.svg'); }
-.anzhiyu-icon-gitee { --brand: url('/brand/gitee.svg'); }
-.anzhiyu-icon-gitlab { --brand: url('/brand/gitlab.svg'); }
-:is(.anzhiyu-icon-wechat,.anzhiyu-icon-gitee,.anzhiyu-icon-gitlab)::before {
-  content: "";
-  display: inline-block;
+.anzhiyufont > svg[fill="currentColor"] { vertical-align: -.13em; }
+#aside-content .card-widget .card-info-social-icons .social-icon i > svg {
   width: 1em;
   height: 1em;
-  vertical-align: -.13em;
-  background: currentColor;
-  -webkit-mask: var(--brand) center / contain no-repeat;
-  mask: var(--brand) center / contain no-repeat;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border-radius: 0;
+  pointer-events: none;
 }
 #footer-wrap #footer_deal {
   flex-wrap: nowrap;
@@ -271,7 +268,7 @@ body .snackbar-container.gys-mode-notice { pointer-events: none; }
 @media (hover: none), (max-width: 768px) {
   .wechat-flip { transform: rotateY(180deg); }
 }
-#wechat-dialog {
+#wechat-dialog, #gys-mail {
   position: fixed;
   inset: 0;
   margin: auto;
@@ -284,11 +281,11 @@ body .snackbar-container.gys-mode-notice { pointer-events: none; }
   border-radius: 18px;
   line-height: 1.6;
 }
-#wechat-dialog::backdrop { background: #0c172a99; backdrop-filter: blur(5px); }
+#wechat-dialog::backdrop, #gys-mail::backdrop { background: #0c172a99; backdrop-filter: blur(5px); }
 #wechat-dialog strong { font-size: 19px; color: inherit; }
 #wechat-dialog span { font-size: 14px; }
 #wechat-dialog img { width: min(301px, 100%, 58dvh); height: auto; margin: 16px auto; }
-#wechat-dialog button {
+#wechat-dialog button, #gys-mail .mail-close {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -300,7 +297,49 @@ body .snackbar-container.gys-mode-notice { pointer-events: none; }
   font: 23px/1 sans-serif;
   cursor: pointer;
 }
-body:has(#wechat-dialog[open]) { overflow: hidden; }
+body:has(#wechat-dialog[open], #gys-mail[open]) { overflow: hidden; }
+#gys-mail { width: min(390px, 94vw); padding: 24px clamp(14px, 4vw, 24px); }
+#gys-mail-title { display: flex; align-items: center; gap: 9px; color: inherit; font-size: 19px; }
+#gys-mail-title i { color: var(--anzhiyu-main); }
+#gys-mail .mail-address {
+  display: flex;
+  padding: 5px;
+  margin-top: 18px;
+  border-radius: 12px;
+  background: var(--anzhiyu-secondbg);
+}
+#gys-mail input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 6px;
+  color: inherit;
+  background: transparent;
+  font: 16px/1.5 system-ui, sans-serif;
+  border: 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#gys-mail .mail-copy, #gys-mail .mail-actions a {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#gys-mail .mail-copy { color: white; background: #425aef; }
+#gys-mail .mail-feedback { min-height: 27px; margin: 0; line-height: 27px; font-size: 13px; color: var(--anzhiyu-lighttext); }
+#gys-mail .mail-actions { display: flex; gap: 10px; }
+#gys-mail .mail-actions a { flex: 1; padding: 0 4px; background: var(--anzhiyu-secondbg); color: inherit; }
+#gys-mail :is(button,a):hover { background: #3546cb; color: white; }
+#gys-mail :focus-visible { outline: 2px solid var(--anzhiyu-lighttext); outline-offset: 2px; }
+#gys-mail input:focus-visible { outline-offset: -2px; border-radius: 8px; }
+@media (max-width: 370px) {
+  #gys-mail .mail-address { flex-direction: column; gap: 6px; }
+  #gys-mail input { flex: auto; padding: 6px; text-align: center; }
+}
 /* Use the header's foreground colour on light, dark and cover backgrounds. */
 #blog_name .back-home-button > .anzhiyu-icon-grip-vertical::before {
   content: "";
@@ -610,7 +649,6 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 .gys-history p a:hover { color: var(--anzhiyu-lighttext); }
 .gys-contact p { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
 .gys-contact p a { white-space: nowrap; }
-.gys-email { font-size: 14px; }
 #gys-about i { margin-right: 6px; }
 #gys-about .gys-follow {
   display: flex;

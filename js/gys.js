@@ -10,11 +10,38 @@ function observeContacts() {
 document.addEventListener('pjax:complete', observeContacts)
 observeContacts()
 
+// Keep a working mailto link when scripts or the native dialog API are unavailable.
+document.addEventListener('click', async event => {
+  const dialog = document.getElementById('gys-mail')
+  if (!dialog?.showModal) return
+  const address = dialog.querySelector('input')
+  const feedback = dialog.querySelector('.mail-feedback')
+  if (event.target.closest('a[aria-controls="gys-mail"]')) {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+    event.preventDefault()
+    feedback.textContent = ''
+    dialog.showModal()
+  } else if (event.target.closest('#gys-mail .mail-copy')) {
+    try {
+      await navigator.clipboard.writeText(address.value)
+      feedback.textContent = '邮箱地址已复制'
+    } catch {
+      address.focus()
+      address.select()
+      feedback.textContent = window.matchMedia('(pointer: coarse)').matches
+        ? '请长按选中的邮箱地址，选择「复制」'
+        : '请按 Ctrl + C 或 ⌘ + C 复制地址'
+    }
+  } else if (event.target === address) {
+    address.select()
+  }
+})
+
 // Delegate across PJAX replacements and keep the theme's built-in preference storage.
 document.addEventListener('click', event => {
   if (event.target.closest('#card-wechat')) {
     document.getElementById('wechat-dialog')?.showModal()
-  } else if (event.target.id === 'wechat-dialog') {
+  } else if (event.target.matches('#wechat-dialog, #gys-mail')) {
     const bounds = event.target.getBoundingClientRect()
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close()
@@ -30,7 +57,7 @@ document.addEventListener('click', event => {
 
 // While the dialog owns focus, let Escape close it without firing theme shortcuts.
 document.addEventListener('keydown', event => {
-  if (event.target.closest?.('#wechat-dialog[open]')) event.stopPropagation()
+  if (event.target.closest?.('#wechat-dialog[open], #gys-mail[open]')) event.stopPropagation()
 })
 
 function refreshBlogControls() {
