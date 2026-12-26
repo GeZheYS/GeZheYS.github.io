@@ -110,7 +110,8 @@
 <h2 id="留言板"><a href="#留言板" class="headerlink" title="留言板"></a>留言板</h2><p><a href="/comments/">留言板</a>、<a href="/essay/">即刻</a> 和公开文章支持免登录评论。昵称必填，邮箱和网址选填。填写完整的 HTTP 或 HTTPS 网址后，读者可点击昵称访问。要单独联系站长，请使用「私信站长」。</p>
 <p>在编辑框下方点笑脸插入表情，点图片图标选取一张 JPG、PNG 或 WebP 图片（最大 5 MB），也可以粘贴或拖入图片。图片会压缩为静态 JPEG，发送前可在预览区移除。正文支持 <code>**加粗**</code>、<code>*斜体*</code> 和行内代码，最多 10000 字符。也可以只发图片。</p>
 <p>评论与回复发送后立即公开，配图和网址也会同时显示。昵称后的「博主」标识表示作者已验证身份，仅使用相同的昵称或邮箱无法获得标识。</p>
-<p>发送时会记录来源 IP，用于限流和防滥用。邮箱用于联系，邮箱与完整 IP 仅供站长查看，随评论删除。公开页面可显示网络所在国家或地区、系统和浏览器。请勿在正文和图片中留下隐私信息。</p>
+<p>评论和回复下方显示 IP 属地、系统与浏览器。中国大陆显示省份和城市，直辖市只显示一次。其他地区显示国家和地区。信息不全时只显示能确认的部分，无法识别时显示「未知」。</p>
+<p>本站在评论数据库内使用 <a target="_blank" rel="noopener" href="https://github.com/lionsoul2014/ip2region">IP2Region 离线数据</a> 估算发评时的网络出口位置。移动网络和代理可能让属地与实际位置不同。来源 IP 同时用于限流和防滥用。邮箱用于联系，邮箱与完整 IP 仅供站长查看，随评论删除。请勿在正文和图片中留下隐私信息。</p>
 <figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">title: 留言板</span><br><span class="line">layout: site<span class="emphasis">_board</span></span><br><span class="line"><span class="emphasis">top_</span>img: false</span><br><span class="line"><span class="section">comments: true</span></span><br><span class="line"><span class="section">---</span></span><br><span class="line"></span><br><span class="line">欢迎在这里留言。</span><br></pre></td></tr></table></figure>
 <p>在单篇文章的 Front-matter 中设置 <code>comments: false</code> 可以关闭评论。加密或隐藏文章默认不加载评论区。私信地址取自<a href="/docs/#社交图标">社交图标</a>中的邮箱配置。</p>
 <h2 id="关于页"><a href="#关于页" class="headerlink" title="关于页"></a>关于页</h2><p><a href="/about/">关于本站</a> 的头像、座右铭和联系入口与博客共用配置。要改「为什么写博客」这段文字，直接编辑 <code>source/about/index.md</code> 的正文。文件开头保留以下选项。</p>
@@ -126,7 +127,7 @@
 <h2 id="新建独立页"><a href="#新建独立页" class="headerlink" title="新建独立页"></a>新建独立页</h2><p>在博客目录运行 <code>npx hexo new page &quot;notes&quot;</code>，编辑生成的 <code>source/notes/index.md</code>。构建后先打开 <code>/notes/</code> 验证，再把路径加到 <a href="/docs/#导航配置">导航菜单</a>。</p>
 </article>
       <footer>
-        <div class="stamp">歌元式 · gys.zone <a href="/update/">更新日志</a> <time datetime="2026-12-25">最后更新于 2026-12-25</time></div>
+        <div class="stamp">歌元式 · gys.zone <a href="/update/">更新日志</a> <time datetime="2026-12-27">最后更新于 2026-12-27</time></div>
         <nav aria-label="相邻章节">
           <a href="/docs/links.html"><small>上一页</small>友情链接</a>
           <a class="next" href="/docs/pictures.html"><small>下一页</small>个人图床</a>

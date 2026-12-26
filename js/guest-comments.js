@@ -308,11 +308,14 @@
         row.append(photoLink)
       }
       const info = element('div', '', 'guest-context')
-      let region
-      if (item.country && Intl.DisplayNames) {
+      let region = item.ip_location
+      if (!region && item.country && Intl.DisplayNames) {
         try { region = new Intl.DisplayNames(['zh-CN'], {type:'region', fallback:'none'}).of(item.country) } catch {}
       }
-      for (const [label, value] of [['地区',region], ['系统',item.os], ['浏览器',item.browser]]) {
+      const place = element('span', 'IP 属地：' + (region || '未知'))
+      place.title = '根据发评时的网络出口估算，可能与实际位置不同'
+      info.append(place)
+      for (const [label, value] of [['系统',item.os], ['浏览器',item.browser]]) {
         if (value) {
           const detail = element('span', value)
           detail.title = label
