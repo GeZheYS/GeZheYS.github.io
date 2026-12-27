@@ -77,17 +77,16 @@ body:has(#post-tools dialog[open]) { overflow: hidden; }
 }
 #post-tools .panel-options > * { flex: 1; }
 #post-tools .panel-note { font-size: 14px; overflow-wrap: anywhere; }
-#post-tools .tip-image, #post-tools .panel-qr {
+#post-tools .panel-qr {
   display: block;
   margin: 14px auto;
   width: min(100%, 234px, 44vh);
   aspect-ratio: 1;
   background: white;
   border-radius: 10px;
-  padding: 14px;
+  padding: 20px;
 }
-#post-tools .panel-qr { padding: 20px; }
-#post-tools :is(.tip-image,.panel-qr) :is(img,canvas) {
+#post-tools .panel-qr :is(img,canvas) {
   height: 100%;
   width: 100%;
   object-fit: contain;
@@ -119,3 +118,143 @@ body:has(#post-tools dialog[open]) { overflow: hidden; }
 @media (max-width: 370px) {
   #post-tools .post-tools-left i { display: none; }
 }
+
+/* Shared by the article dialog and /reward/. */
+#post-tools #action-reward { width: min(94vw, 410px); overscroll-behavior: contain; }
+#action-reward form { margin: 0; }
+.reward-box { text-align: center; line-height: 1.65; }
+.reward-box .reward-intro .reward-avatar {
+  display: block;
+  margin: 0 auto 10px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 5px 18px #425aef30;
+}
+.reward-box #reward-heading { display: block; font-size: 23px; font-weight: 700; }
+.reward-box .reward-intro p { margin: 5px auto 15px; font-size: 14px; }
+#action-reward .reward-intro p span { display: inline-block; }
+.reward-picker { width: min(100%, 330px); margin: 0 auto; font-size: 14px; }
+.reward-picker [hidden], .reward-picker .reward-help > :not(.reward-desktop) { display: none; }
+.reward-tabs {
+  display: flex;
+  width: min(100%, 262px);
+  margin: auto;
+  padding: 4px;
+  background: var(--anzhiyu-secondbg);
+  border-radius: 13px;
+}
+.reward-tabs button {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  height: 39px;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+}
+.reward-tabs .reward-wx { --channel: #07864e; }
+.reward-tabs .reward-ali { --channel: #146be1; }
+.reward-tabs button[aria-pressed=true] { background: var(--channel); color: white; }
+.reward-box .tip-image {
+  display: block;
+  background: white;
+  width: min(100%, 234px, 40vh);
+  aspect-ratio: 1;
+  padding: 14px;
+  margin: 16px auto 12px;
+  border-radius: 16px;
+  border: 1px solid #e9edf4;
+  box-shadow: 0 4px 16px #172b4d0a;
+}
+:is(#action-reward, #gys-reward) .tip-image img {
+  filter: none;
+  opacity: 1;
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+.reward-help { font-size: 13px; }
+.reward-links { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+.reward-box .reward-links a, .reward-box .reward-app {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 14px;
+  min-height: 42px;
+  border-radius: 10px;
+  color: var(--anzhiyu-lighttext);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.reward-box a[download] { background: var(--anzhiyu-secondbg); color: var(--anzhiyu-fontcolor); }
+.reward-box .reward-links a:hover { color: white; background: #425aef; }
+#gys-reward { width: min(100%, 930px); margin: 0 auto 30px; color: var(--anzhiyu-fontcolor); }
+#gys-reward > * {
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border);
+  border-radius: 20px;
+  box-shadow: var(--anzhiyu-shadow-border);
+  padding: clamp(22px, 4vw, 44px);
+}
+#gys-reward .reward-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  background: radial-gradient(ellipse at 0 0, #6585ff20, transparent 62%), var(--anzhiyu-card-bg);
+}
+#gys-reward .reward-intro { text-align: left; }
+#gys-reward .reward-avatar { width: 86px; height: 86px; margin: 0 0 22px; }
+#gys-reward #reward-heading { font-size: 32px; margin: 0; color: inherit; }
+#gys-reward h2 { font-size: 21px; margin: 0; color: inherit; }
+#gys-reward p { margin: 6px 0 0; font-size: 15px; line-height: 1.9; text-wrap: pretty; }
+#gys-reward .reward-intro h2 { margin-top: 28px; font-size: 17px; }
+#supporters { margin-top: 18px; scroll-margin-top: 82px; }
+#supporters ul { padding: 0; margin: 16px 0 0; }
+#supporters li { display: flex; justify-content: space-between; gap: 16px; border-top: var(--style-border); padding: 10px 0; }
+#supporters b { overflow-wrap: anywhere; }
+#supporters time { flex: none; }
+.reward-empty { text-align: center; margin-top: 20px; padding: 18px; background: var(--anzhiyu-secondbg); border-radius: 12px; font-size: 14px; }
+@media (max-width: 720px) {
+  #gys-reward .reward-box { grid-template-columns: 100%; gap: 22px; }
+  #gys-reward .reward-intro { text-align: center; }
+  #gys-reward .reward-avatar { margin: 0 auto 12px; width: 68px; height: 68px; }
+  #gys-reward #reward-heading { font-size: 25px; }
+  #gys-reward .reward-intro h2 { margin-top: 14px; }
+  #gys-reward > * { padding: 22px 14px; }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  #post-tools #action-reward {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 96dvh;
+    margin: 0;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .reward-picker .reward-help .reward-desktop { display: none; }
+  .reward-picker .reward-help > :not(.reward-desktop) { display: inline-flex; }
+  .reward-box .reward-app { background: #146be1; color: white; margin-right: 8px; }
+  .reward-links { gap: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reward-box .reward-avatar { transition: transform .3s; }
+  .reward-box .reward-avatar:hover { transform: rotate(-7deg) scale(1.07); }
+  .reward-code:not([hidden]) .tip-image { animation: reward-fade .22s ease-out; }
+  @media (max-width: 600px), (pointer: coarse) {
+    #action-reward[open] { animation: reward-slide .26s ease-out; }
+  }
+}
+@keyframes reward-fade { from { opacity: 0; } }
+@keyframes reward-slide { from { transform: translateY(100%); } }

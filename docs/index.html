@@ -189,8 +189,12 @@
 <p><code>date_type</code> 可选创建时间 <code>created</code>、更新时间 <code>updated</code> 或二者 <code>both</code>。分类和标签的内容来自 <a href="/docs/writing.html">文章信息</a>。</p>
 <h2 id="文章版权"><a href="#文章版权" class="headerlink" title="文章版权"></a>文章版权</h2><p>文末版权栏采用 CC BY-NC-SA 4.0，作者链接指向本站的关于页。转载时请先确认原作者的许可，在文章信息里用 <code>copyright_author</code> 和 <code>copyright_url</code> 标明作者与原文地址。</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">post_copyright:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">author_href:</span> <span class="string">/about/</span></span><br><span class="line">  <span class="attr">copyright_author_link:</span> <span class="string">/about/</span></span><br></pre></td></tr></table></figure>
-<h2 id="文章打赏"><a href="#文章打赏" class="headerlink" title="文章打赏"></a>文章打赏</h2><p>在文章末尾点击「打赏作者」，可以切换微信和支付宝，点击收款码可打开原图。本站在 <code>article_tools.tips</code> 中单独配置收款码，保留主题自带的打赏组件为关闭状态。</p>
+<h2 id="文章打赏"><a href="#文章打赏" class="headerlink" title="文章打赏"></a>文章打赏</h2><p>在文章末尾点击「打赏作者」或进入<a href="/reward/">赞赏页</a>，选择微信或支付宝。点击二维码可查看原图，「保存收款码」会下载当前选中的图片。手机端可长按图片，也可尝试打开支付宝。若浏览器限制跳转或下载，请打开原图后长按保存，再从支付应用的「扫一扫」选择相册。</p>
+<p>本站在 <code>article_tools.tips</code> 中配置收款码，主题自带的打赏组件保持关闭。构建时从本地图床 <code>pic_bed/Tips/</code> 读取原图，生成同站下载地址。更换支付宝收款码后，核对新图片的扫码地址和文件 SHA-256，再更新 <code>source/_data/reward.yml</code> 的 <code>alipay_url</code> 和 <code>alipay_sha256</code>。文件校验不符时会隐藏应用跳转入口。</p>
 <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">article_tools:</span></span><br><span class="line">  <span class="attr">origin:</span> <span class="string">https://www.gys.zone</span></span><br><span class="line">  <span class="attr">tips:</span></span><br><span class="line">    <span class="string">微信:</span> <span class="string">https://picbed.gys.zone/Tips/WeChat.png</span></span><br><span class="line">    <span class="string">支付宝:</span> <span class="string">https://picbed.gys.zone/Tips/Alipay.jpg</span></span><br></pre></td></tr></table></figure>
+<h3 id="维护赞赏名单"><a href="#维护赞赏名单" class="headerlink" title="维护赞赏名单"></a>维护赞赏名单</h3><p>个人收款码不会自动通知博客。请先确认到账并取得公开许可，再将 <code>source/_data/reward.yml</code> 中的 <code>supporters: []</code> 改为以下格式。只填写获准公开的昵称和日期，请勿填写真实姓名、交易单号等私人信息。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">supporters:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">date:</span> <span class="string">&#x27;YYYY-MM-DD&#x27;</span></span><br><span class="line">    <span class="attr">name:</span> <span class="string">&#x27;获准展示的昵称&#x27;</span></span><br><span class="line">    <span class="attr">confirmed:</span> <span class="literal">true</span></span><br><span class="line">    <span class="attr">public:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<p>重新构建发布后，<a href="/reward/#supporters">赞赏名单</a> 按日期倒序排列。只有两个标记均为 <code>true</code> 的记录才会显示。</p>
 <h2 id="订阅与分享"><a href="#订阅与分享" class="headerlink" title="订阅与分享"></a>订阅与分享</h2><p>点击「订阅推送」，将 <a href="/rss.xml">RSS 地址</a> 复制到阅读器，即可自动获取新文章。订阅源随博客构建更新，最多列出最近 30 篇公开文章，不收录隐藏或加密内容。也可以扫码关注「识事执新」，公众号由博主手动推送。</p>
 <p>点击「分享文章」可以扫码阅读、复制当前文章的固定链接或前往微博分享。设备支持时还会显示「系统分享」。</p>
 <h2 id="文章目录"><a href="#文章目录" class="headerlink" title="文章目录"></a>文章目录</h2><p>正文用 <code>##</code> 划分章节，用 <code>###</code> 细分步骤。博客文章默认显示编号目录，普通页面默认关闭。本手册的右侧目录由文档模板单独生成。</p>
@@ -244,6 +248,8 @@
         <a href="#文章版权" class="level-2">文章版权</a>
       
         <a href="#文章打赏" class="level-2">文章打赏</a>
+      
+        <a href="#维护赞赏名单" class="level-3">维护赞赏名单</a>
       
         <a href="#订阅与分享" class="level-2">订阅与分享</a>
       

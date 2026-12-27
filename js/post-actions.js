@@ -1,27 +1,18 @@
 // Delegate so that the current article owns its links after a PJAX navigation.
 (() => {
   function selectTip(button) {
-    const panel = button.closest('dialog')
+    const panel = button.closest('.reward-picker')
     for (const tab of panel.querySelectorAll('[data-tip]')) {
       tab.setAttribute('aria-pressed', String(button === tab))
     }
-    const link = panel.querySelector('.tip-image')
-    const image = link.querySelector('img')
-    link.href = button.dataset.tip
-    image.alt = button.textContent + '收款码'
-    if (image.src !== link.href) {
-      // Don't show the previous payment code while switching platforms.
-      const next = image.cloneNode(false)
-      next.src = link.href
-      image.replaceWith(next)
+    for (const code of panel.querySelectorAll('[data-channel]')) {
+      code.hidden = code.dataset.channel !== button.dataset.tip
     }
   }
 
   function prepare(panel, tools) {
     const message = panel.querySelector('.panel-message')
     if (message) message.textContent = ''
-    const current = panel.querySelector('[data-tip][aria-pressed="true"]')
-    if (current) selectTip(current)
     const account = panel.querySelector('.panel-account img')
     if (account && !account.src) account.src = account.dataset.src
     const qr = panel.querySelector('.panel-qr')
@@ -38,6 +29,8 @@
   }
 
   document.addEventListener('click', async event => {
+    const tip = event.target.closest('.reward-picker [data-tip]')
+    if (tip) return selectTip(tip)
     const tools = event.target.closest('#post-tools')
     if (!tools) return
     const opener = event.target.closest('button[aria-controls]')
@@ -54,8 +47,6 @@
       const box = panel.getBoundingClientRect()
       if (event.clientX < box.left || event.clientX > box.right ||
           event.clientY < box.top || event.clientY > box.bottom) panel.close()
-    } else if (event.target.matches('[data-tip]')) {
-      selectTip(event.target)
     } else if (event.target.matches('input')) {
       event.target.select()
     } else if (event.target.matches('[data-copy-address]')) {
