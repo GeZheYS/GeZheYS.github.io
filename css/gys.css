@@ -451,9 +451,9 @@ img[src="/brand/github.svg"]:not(.no-lightbox) { background: #252a35; }
 #gys-about .gys-landscape {
   display: block;
   width: 100%;
-  height: clamp(185px, 19vw, 250px);
+  height: clamp(210px, 28vw, 342px);
   object-fit: cover;
-  object-position: center 88%;
+  object-position: center 31%;
 }
 .gys-profile {
   display: flex;

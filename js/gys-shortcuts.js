@@ -12,12 +12,18 @@
     const toggle = document.getElementById('consoleKeyboard')
     if (!toggle) return
     toggle.classList.toggle('on', window.anzhiyu_keyboard)
+    toggle.setAttribute('aria-checked', String(window.anzhiyu_keyboard))
+    const hint = document.querySelector('#console .desk-search kbd')
+    if (hint) hint.hidden = !window.anzhiyu_keyboard
     toggle.title = window.anzhiyu_keyboard ? '关闭快捷键' : '开启快捷键'
   }
   syncToggle()
   document.addEventListener('pjax:complete', syncToggle)
   document.addEventListener('click', event => {
-    if (event.target.closest('#consoleKeyboard')) syncToggle()
+    if (event.target.closest('#consoleKeyboard')) {
+      anzhiyu.keyboardToggle()
+      syncToggle()
+    }
   })
 
   let timer
@@ -52,7 +58,7 @@
       return
     }
     if (!event.shiftKey || event.ctrlKey || event.metaKey || event.altKey ||
-        event.target.isContentEditable || event.target.closest('input,textarea,select,dialog,[role="textbox"]')) return
+        event.target.isContentEditable || event.target.closest('input,textarea,select,dialog:not(#console),[role="textbox"]')) return
     if (!window.anzhiyu_keyboard && event.code !== 'KeyK') return
     if (event.key === 'Shift') {
       timer = setTimeout(() => tips.classList.add('show'), 320)
